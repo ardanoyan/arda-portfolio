@@ -154,6 +154,20 @@ details.case-more[open] summary::after { content: "\2212"; }
 .col-bar.after i { background: var(--chalk-night); }
 .col-bar .mono { color: var(--dust); }
 
+/* ---------- studies ---------- */
+.studies { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.study { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: 8px; padding-block: 22px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.study-status { grid-column: 1 / span 2; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; }
+.study-status::before { content: ""; width: 6px; height: 6px; border: 1px dashed var(--ink-2); transform: rotate(45deg); flex: none; }
+.study-main { grid-column: 3 / span 7; display: grid; gap: 6px; min-width: 0; }
+.study-main h3 { font-family: var(--display); font-weight: 400; font-size: 1.375rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+.study-main p { margin: 0; max-width: 64ch; }
+.study-credit { color: var(--ink-2); font-size: 0.875rem; }
+.study-tags { grid-column: 10 / span 3; justify-self: end; text-align: right; color: var(--ink-2); }
+.study-note { margin: 18px 0 0; color: var(--ink-2); }
+.study-group { padding: 26px 0 10px; color: var(--ink-2); border-bottom: 1px solid var(--rule); }
+.studies > .study-group:first-child { padding-top: 14px; }
+
 /* ---------- timeline ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .chip {
@@ -266,6 +280,8 @@ details.case-more[open] summary::after { content: "\2212"; }
   .section-head { row-gap: 12px; }
   .case-main, .case-fig { grid-column: 1 / -1; }
   .pieces { grid-template-columns: minmax(0, 1fr); }
+  .study { grid-template-columns: minmax(0, 1fr); }
+  .study-status, .study-main, .study-tags { grid-column: 1; justify-self: start; text-align: left; }
   .tl li { grid-template-columns: minmax(0, 1fr) auto; }
   .tl-date { grid-column: 1; }
   .tl-tag { grid-column: 2; grid-row: 1; }
@@ -297,6 +313,7 @@ details.case-more[open] summary::after { content: "\2212"; }
       </a>
       <nav class="nav" aria-label="Sections">
         <a href="#work">Work</a>
+        <a href="#studies">Studies</a>
         <a href="#timeline">Timeline</a>
         <a href="#pieces">Pieces</a>
         <a href="#contact">Contact</a>
@@ -483,6 +500,129 @@ details.case-more[open] summary::after { content: "\2212"; }
             <figcaption>The dealer's path through the app.</figcaption>
           </figure>
         </article>
+      </div>
+    </section>
+
+    <section class="section" id="studies" aria-labelledby="studies-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="studies-h">Studies</h2>
+          <p>Small reproductions of published optimization work from the Zuse Institute Berlin, rebuilt from scratch on toy instances to learn the method. Each study credits the original authors and says exactly what I built.</p>
+        </div>
+        <ol class="studies">
+          <li class="study-group label">Inside the solver</li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>Can you trust an A/B benchmark?</h3>
+              <p class="study-credit">After <em>Deterministic Benchmarking in Shared Environments</em> by Ghannam, Kamp, Mexi, Pfetsch and Pokutta (ZIB, TU Berlin, TU Darmstadt).</p>
+              <p>Run two solver settings again and again on a loaded machine and count how often wall time flips the verdict. Then measure work instead of time, with instruction counts and a small loop and call counter, and show the verdict stops flipping.</p>
+            </div>
+            <span class="study-tags mono">Experiment design &#183; benchmarking</span>
+          </li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>Choosing heuristics with bandits inside a MIP solver</h3>
+              <p class="study-credit">After <em>Adaptive Algorithmic Behavior for Solving MIP</em> by Hendel, Miltenberger and Witzig (ZIB, Forschungscampus MODAL).</p>
+              <p>An adaptive large neighbourhood search on an open MIP solver that picks between repair heuristics with &#949;-greedy, UCB and Exp3, and measures how fast each strategy finds good solutions.</p>
+            </div>
+            <span class="study-tags mono">Bandits &#183; LNS &#183; SCIP</span>
+          </li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>Steiner trees by branch-and-cut</h3>
+              <p class="study-credit">After <em>SCIP-Jack: Advances in Solving Steiner Tree Problems and Variants</em> by Koch, Gamrath, Maher, Rehfeldt and Shinano (ZIB, MODAL).</p>
+              <p>The directed cut formulation with max-flow separation, a few classic reduction tests and the prize-collecting variant, on small public SteinLib instances.</p>
+            </div>
+            <span class="study-tags mono">Branch-and-cut &#183; reductions</span>
+          </li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>What conflict analysis buys a MIP solver</h3>
+              <p class="study-credit">After the conflict analysis work of Witzig, Berthold and Heinz (ZIB, with FICO).</p>
+              <p>Switch conflict analysis on and off in SCIP over a small benchmark set and compare nodes and time with shifted geometric means. Then a toy branch-and-bound that learns from infeasible nodes.</p>
+            </div>
+            <span class="study-tags mono">Benchmarking &#183; branch-and-bound</span>
+          </li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>A feasibility pump and a tabu search, CPU and GPU</h3>
+              <p class="study-credit">After <em>CHAP: A Hybrid GPU-CPU MIP Heuristic</em> by Mexi, Berthold, Gleixner, Koch, Pokutta and colleagues (ZIB, with FICO).</p>
+              <p>Two primal heuristics for binary programs that share one solution pool: a feasibility pump on the CPU and a flip-based tabu search whose move scores are computed in parallel on a GPU.</p>
+            </div>
+            <span class="study-tags mono">Heuristics &#183; GPU &#183; PyTorch</span>
+          </li>
+          <li class="study-group label">Transport</li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>Timetabling a single-track line</h3>
+              <p class="study-credit">After <em>Digitale Schiene: Microscopic Timetable Optimization</em> by Bornd&#246;rfer, Klug, Lindner and Reuther (ZIB, with DB Netz).</p>
+              <p>A MIP that schedules about ten trains on one track, with headways and crossings only at stations, drawn as a time-distance diagram. Then the same line under fixed block and moving block, to compare capacity.</p>
+            </div>
+            <span class="study-tags mono">MIP &#183; big-M ordering &#183; HiGHS</span>
+          </li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>Crew pairings by column generation</h3>
+              <p class="study-credit">After the airline crew scheduling work of Bornd&#246;rfer and colleagues (ZIB, the CS-OPT pairing optimizer).</p>
+              <p>Generate legal pairings for a small flight schedule and solve the set-partitioning model. Then scale it with column generation and a resource-constrained shortest-path pricer.</p>
+            </div>
+            <span class="study-tags mono">Set partitioning &#183; column generation</span>
+          </li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>Flight paths through a wind field</h3>
+              <p class="study-credit">After <em>Recent Advances in Flight Trajectory Optimization</em> by Blanco, Bornd&#246;rfer, Maristany and Schienle (ZIB, with Lufthansa Systems).</p>
+              <p>Minimum-time and minimum-fuel paths on a grid with a synthetic wind field, using A* and a bi-objective label-setting search that returns the Pareto front.</p>
+            </div>
+            <span class="study-tags mono">A* &#183; label setting &#183; Pareto</span>
+          </li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>Building air cargo pallets on time</h3>
+              <p class="study-credit">After <em>Flight Planning &amp; Air Cargo Management</em> by Blanco, Bornd&#246;rfer, Maristany de las Casas, Schienle, Weiser and colleagues (ZIB, with Lufthansa Systems).</p>
+              <p>Schedule the build-up of cargo pallets for outbound flights with limited workstations, batching pallets of the same flight, with a MIP and then a logic-based Benders decomposition.</p>
+            </div>
+            <span class="study-tags mono">Scheduling &#183; Benders</span>
+          </li>
+          <li class="study-group label">Learning, health and science</li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>Pruning a small language model, then repairing it locally</h3>
+              <p class="study-credit">After <em>A Free Lunch in LLM Compression: Revisiting Retraining after Pruning</em> by Wagner, Roux, Zimmer and Pokutta (ZIB IOL Lab, 2025).</p>
+              <p>Magnitude-prune a small open model to 50% sparsity, reconstruct each block to match the dense model's activations, and compare perplexity before and after.</p>
+            </div>
+            <span class="study-tags mono">PyTorch &#183; pruning &#183; least squares</span>
+          </li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>Operating-room days under uncertain durations</h3>
+              <p class="study-credit">After <em>IBOSS: Information-Based Optimization of Surgery Schedules</em> by Bieker, Bornd&#246;rfer, Conrad, Dellnitz, Rams, Sagnol and Tesch (ZIB, with Charit&#233; and partners).</p>
+              <p>Assign surgeries with random durations to rooms and days with a sample-average MIP, and compare overtime and idle time against a simple rule in simulation.</p>
+            </div>
+            <span class="study-tags mono">Stochastic MIP &#183; simulation</span>
+          </li>
+          <li class="study">
+            <span class="study-status mono">Planned</span>
+            <div class="study-main">
+              <h3>Finding cycles in a non-reversible Markov chain</h3>
+              <p class="study-credit">After <em>Mixed-Integer Programming for Cycle Detection in Nonreversible Markov Processes</em> by Beckenbach, Fackeldey, Grever, Eifler, Witzig, Gleixner and Weber (ZIB, with FU Berlin).</p>
+              <p>Group the states of a synthetic chain with a circulating flow into a cycle of clusters that carries the most net flow, linearise the quadratic terms, and compare with a spectral clustering baseline.</p>
+            </div>
+            <span class="study-tags mono">MINLP &#183; linearisation &#183; clustering</span>
+          </li>
+        </ol>
+        <p class="study-note mono">Shown as planned in this concept. On the live site a study appears only once it is finished, with its code, its result and the link to the original work.</p>
       </div>
     </section>
 

@@ -13,6 +13,7 @@ When this brief and the prototype disagree, this brief wins. When Arda's own wor
 - **The 30-second test:** a recruiter who lands on `/` must find, without scrolling past the second screen: who he is, which roles he wants, three projects with real numbers, the email, and the CV.
 - **Concept, "wall and room":** a calm, light plaster wall for the person and the work. Every interactive piece hangs on the wall as a dark plate and opens into its own night room.
 - **Signature piece, "Integer Hull":** a WebGL marble polytope that is cut by valid inequalities until every corner is an integer point. It is the cutting-plane method, and it is also how a sculptor works: removing everything that is not the piece.
+- **Studies:** small, honest reproductions of published ZIB work (bandit-driven solver heuristics, trustworthy A/B benchmarking, conflict analysis, GPU heuristics, Steiner trees, rail timetabling, crew pairings, flight paths, air cargo build-up, LLM pruning, surgery scheduling, Markov chain cycles) that Arda builds himself on toy data. Full credit to the original authors; a study shows on the site only when it is finished. Build briefs: `studies/STUDIES.md`.
 - **Out of scope for v1 (Arda's decision):** paintings, sculptures and client websites. Keep a disabled `/studio` route behind a flag for later.
 
 ---
@@ -20,7 +21,7 @@ When this brief and the prototype disagree, this brief wins. When Arda's own wor
 ## 1. Non-negotiables
 
 1. **Honesty.** Every number, title, date and claim on the site comes from `content/facts.ts`, and every entry there has a `source` and a `status` (`confirmed` or `confirm`). Do not render any fact whose status is `confirm` in a production build: show it in dev with a visible `[CONFIRM]` marker instead. Never invent metrics, skills, employers, awards, quotes or testimonials. If something is missing, leave a labelled placeholder like `[YOUR PART]` and list it in your report.
-2. **Credit and confidentiality.** Team work says "team of six" and names advisors. The Hayat Finans customer data is confidential: show method and results only, never data, screenshots of data, or row-level examples. The ZIB work is unpublished: describe it only at the level written in section 6 of this brief. Do not name ZIB colleagues other than what is written here unless Arda adds them.
+2. **Credit and confidentiality.** Never list another person's or team's project as Arda's. Other people's research appears only as a clearly labelled study (section 6.3) with full credit. Team work says "team of six" and names advisors. The Hayat Finans customer data is confidential: show method and results only, never data, screenshots of data, or row-level examples. The ZIB work is unpublished: describe it only at the level written in section 6 of this brief. Do not name ZIB colleagues other than what is written here unless Arda adds them.
 3. **Identity and contact.** Name in ASCII everywhere: `Arda Noyan Karasoglu` (matches CV and LinkedIn). The only email is `karasoglu@zib.de`. Never use `ardakarasoglu@gmail.com`. No phone number anywhere on the site. LinkedIn: `https://www.linkedin.com/in/ardanoyankarasoglu`.
 4. **Copy rules.** No em dashes anywhere (use commas, colons, periods or parentheses). Plain, short sentences. None of: "passionate", "leverage", "cutting-edge", "seamless", "where X meets Y", "I'm a ... who loves ...", stacked triplets of adjectives, emoji, exclamation marks. Ranges are written "Jul to Oct 2026" or with an en dash; never an em dash.
 5. **The reference site is mood only.** Arda likes the structure and feel of ashe.ai (a personal home with portrait and voice, a timeline, interactive pieces with their own pages). Do **not** fetch, scrape, download or copy anything from that site: no code, shaders, models, images, logo, layout specifics, copy or typography. Never reproduce or approximate her artwork "Fleur qui regarde" or anything recognisably derived from it (a flower, an eye, a gold ring, a plinth, a levitating stem). Everything here is original and already specified.
@@ -118,11 +119,12 @@ Self-host all four families with `next/font` (Google): Marcellus 400; Instrument
 
 | Route | Page | Notes |
 |---|---|---|
-| `/` | Home (wall) | About, Selected work, Timeline, Pieces, Contact |
+| `/` | Home (wall) | About, Selected work, Studies, Timeline, Pieces, Contact |
 | `/work/robust-radiotherapy-scheduling` | Case | flagship, Bilkent IE 490 then ZIB |
 | `/work/income-prediction-digital-bank` | Case | Hayat Finans |
 | `/work/branch-reporting-sql` | Case | DenizBank |
 | `/work/pvhane` | Case | product |
+| `/studies/[slug]` | Study (wall) | v1.1, only for studies with `status: "done"` |
 | `/pieces/integer-hull` | Room (night) | WebGL, the signature |
 | `/pieces/zigzag` | Room (night) | v1.1: v1 can ship the plate only |
 | `/pieces/roof-packing` | Room (night) | v1.1: v1 can ship the plate only |
@@ -134,7 +136,7 @@ Self-host all four families with `next/font` (Google): Marcellus 400; Instrument
 Redirects from the old site (permanent): `/work` to `/#work`, `/research` to `/work/robust-radiotherapy-scheduling`, `/about` to `/`.
 Keep `/Karasoglu_Arda_CV.pdf` working, served from `public/` (Arda will drop in the current PDF).
 
-Header nav (all wall pages): Work, Timeline, Pieces, Contact (anchors on `/`), and "CV" (to `/cv`). Mark plus "A. N. Karasoglu" on the left links to `/`.
+Header nav (all wall pages): Work, Studies, Timeline, Pieces, Contact (anchors on `/`), and "CV" (to `/cv`). Hide "Studies" while no study is done. Mark plus "A. N. Karasoglu" on the left links to `/`.
 
 ---
 
@@ -187,6 +189,16 @@ Template for every `/work/[slug]` page, top to bottom:
 
 Rules: "My part" is mandatory and specific. Formulations come from Arda's reports (IE 490 report, HYFGT booklet); never write a formulation that is not in his material. Link the Integer Hull or Zigzag piece from the TFRT case ("the method behind the solver") and Roof Packing from PVhane.
 
+### 6.3 Studies
+
+Studies live in `content/studies.ts`:
+`{ slug, title, credit, originalUrl, status: "planned" | "in-progress" | "done", whatIBuilt, result, figure, repoUrl }`.
+
+- Only `done` studies render in production. A `done` study must have `credit`, `originalUrl`, `whatIBuilt`, `result` (with the instance size) and `repoUrl`, or the build fails.
+- The credit line names the original work and its authors as published ("After *Title* by A, B and C (ZIB, with Partner)"). The section intro says these are reproductions on toy data for learning.
+- Titles are Arda's own descriptive titles (as in the prototype), never the original paper title presented as his.
+- The twelve candidate studies and how to build each are in `studies/STUDIES.md`. Arda will build three or four of them. Arda builds them in separate repos, one Claude Code session per study, then adds the entry here.
+
 ---
 
 ## 7. Section specs
@@ -211,6 +223,9 @@ Figures, all drawn to scale and theme-token coloured:
 - **Hayat Finans:** two horizontal bars on one scale, 171.2% and 33.6%, the model bar in sanguine.
 - **DenizBank:** two columns, before and after (relative), "about −40%".
 - **PVhane:** the four-step path as an ordered list in mono on night.
+
+### 7.3a Studies
+Studies are grouped under small mono labels by theme (Inside the solver, Transport, Learning, health and science); a group with no finished study is hidden. Row grid (from the prototype): status in columns 1 to 2 (mono, dashed lattice mark while planned), main in 3 to 9 (title in Marcellus 1.375rem, credit line in ink-2 with the original title in italics, "What I built" in body text), method tags in 10 to 12 (mono, right-aligned). A done study adds a small dark figure well (its figure from the repo) and two links: "Code" and "Original work". At 760px everything stacks. Hide the whole section while no study is done.
 
 ### 7.4 Timeline
 Filter chips (All, Research, Industry, Projects, Education) with counts, `aria-pressed`, filtering by `data-cat`. Rows: date (mono, 2 columns), title (Marcellus 1.25rem, 5 columns), organisation and place (3 columns), tag (2 columns, right, lattice mark, research tags in sanguine). At 760px: date and tag on one line, title and org below. Newest first. Entries exactly as in the prototype. Each row links to its case page or piece when one exists.
@@ -339,6 +354,7 @@ All 2D canvases: device-pixel-ratio aware, redraw on resize, colours from tokens
 - [ ] Integer Hull: geometry tests green for all 30 presets; scrubbing to the end shows "Integer hull" and "Gap 0.0%"; click cuts; Escape returns; reduced motion opens on the final state; WebGL-off shows the still.
 - [ ] Timeline filters, copy buttons, details and links work with keyboard only.
 - [ ] Old routes redirect. `/Karasoglu_Arda_CV.pdf` serves the new PDF.
+- [ ] No study renders unless it is done; every rendered study has the credit line, the original-work link and the repo link.
 - [ ] Lighthouse and axe results attached to the PR.
 
 ---
@@ -392,7 +408,8 @@ Optional later: the Figma MCP, to push the built pages into Figma for Arda to ed
 4. "My part" for the Hayat Finans team project (two lines).
 5. OK on how much of the ZIB work to describe, and whether to name his ZIB collaborator.
 6. GitHub links when ready (Boscia.jl pull requests, cleaned repos with synthetic data).
-7. Domain choice. Available on Vercel when checked on 1 Oct 2026: `ardakarasoglu.com` (about $11.25 a year), `ardanoyan.com` (about $11.25), `karasoglu.dev` (about $9.99 the first year, $13 renewal). `karasoglu.com` is taken. Arda buys it himself.
+7. Which studies you will actually build (`studies/STUDIES.md`). If only three: S6 bandits in a MIP solver, S10 A/B benchmarking, S1 rail timetabling.
+8. Domain choice. Available on Vercel when checked on 1 Oct 2026: `ardakarasoglu.com` (about $11.25 a year), `ardanoyan.com` (about $11.25), `karasoglu.dev` (about $9.99 the first year, $13 renewal). `karasoglu.com` is taken. Arda buys it himself.
 
 ---
 
