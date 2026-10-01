@@ -6,9 +6,8 @@ import {
   STIX_Two_Text,
 } from "next/font/google";
 import "@/styles/global.css";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 import { facts } from "@/content/facts";
+import { siteUrl } from "@/lib/site";
 
 const marcellus = Marcellus({
   subsets: ["latin"],
@@ -40,6 +39,7 @@ const stixTwoText = STIX_Two_Text({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Arda Noyan Karasoglu",
     template: "%s, Arda Noyan Karasoglu",
@@ -84,9 +84,7 @@ export default function RootLayout({
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );

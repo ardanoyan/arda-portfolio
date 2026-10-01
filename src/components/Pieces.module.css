@@ -31,12 +31,11 @@
 }
 
 .still {
-  aspect-ratio: 4 / 3.4;
-  background: var(--night);
+  aspect-ratio: 760 / 646;
+  background: radial-gradient(120% 90% at 55% 42%, #17191c 0%, var(--night) 62%);
   border: 1px solid var(--night-rule);
   border-radius: 2px;
-  display: grid;
-  place-items: center;
+  overflow: hidden;
   transition: transform 400ms var(--ease-out);
 }
 
@@ -49,12 +48,11 @@
   outline-offset: 3px;
 }
 
-.stillNote {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--dust);
+.stillImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .plateTitle {

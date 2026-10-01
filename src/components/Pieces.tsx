@@ -1,5 +1,8 @@
+import { ViewTransition } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { pieces } from "@/content/site";
+import { HULL_STILL_SIZES, hullStill } from "@/components/pieces/hullStill";
 import { ZigzagPlate } from "@/components/pieces/ZigzagPlate";
 import { RoofPackingPlate } from "@/components/pieces/RoofPackingPlate";
 import styles from "./Pieces.module.css";
@@ -23,11 +26,17 @@ export function Pieces() {
                 className={styles.stillLink}
                 aria-label="Enter the Integer Hull room"
               >
-                <div className={styles.still}>
-                  <span className={styles.stillNote}>
-                    [PLATE STILL] generated in phase 3
-                  </span>
-                </div>
+                {/* shares its name with the room's stage still: the plate morphs into the room */}
+                <ViewTransition name="integer-hull" share="morph" default="none">
+                  <div className={styles.still}>
+                    <Image
+                      src={hullStill}
+                      alt="A white marble polytope with blue-grey veins, cut into facets, floating among faint lattice points."
+                      sizes={HULL_STILL_SIZES}
+                      className={styles.stillImage}
+                    />
+                  </div>
+                </ViewTransition>
               </Link>
             )}
             <h3 className={styles.plateTitle}>{plate.title}</h3>

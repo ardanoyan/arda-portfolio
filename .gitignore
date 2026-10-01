@@ -9,3 +9,7 @@ build/
 .vercel
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# playwright
+/test-results/
+/playwright-report/

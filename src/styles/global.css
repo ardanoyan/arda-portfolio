@@ -110,3 +110,56 @@ button {
   letter-spacing: 0.02em;
   color: var(--chalk);
 }
+
+/* A room is full screen: no page scroll, and night behind any overscroll. */
+:root:has([data-room]) {
+  background: var(--night);
+  color-scheme: dark;
+}
+
+:root:has([data-room]) body {
+  overflow: hidden;
+  background: var(--night);
+}
+
+/* View transitions (brief 8.11): the Integer Hull plate morphs into the room. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Groups stack in the old page's paint order, with new-only ones (the room)
+   appended on top; lift the morph so the room's dark snapshot can't cover it. */
+::view-transition-group(.morph) {
+  z-index: 1;
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* the rest of the page cross-fades in 300 ms */
+::view-transition-old(.page-out) {
+  animation: 300ms var(--ease-out) both vt-fade-out;
+}
+
+::view-transition-new(.page-in) {
+  animation: 300ms var(--ease-out) both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
