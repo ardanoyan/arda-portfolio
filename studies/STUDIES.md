@@ -21,7 +21,13 @@ original authors' project or as Arda's research. A study appears on the portfoli
    a laptop, the tests pass, and the README has a "What I built" section of three to five lines.
 7. **Portfolio entry when done:** title, credit line, "What I built" (two lines), one figure from `figures/`, one
    result line with the instance size, links to the repo and to the original work. Set `status: "done"` in
-   `content/facts.ts`; the site hides any study that is not done.
+   `content/studies.ts`; the site hides any study that is not done.
+8. **Plate figure.** On the wall each finished study is a small night plate that shows its real result, so export
+   one figure a second time for it: SVG, transparent background, stone `#e8e6e1` for the data, sanguine `#d46e54`
+   for the one thing to look at, dust `#a19f9a` for labels, IBM Plex Mono at 10 to 11px, readable at 400px wide.
+   Make a 4:3 version, and a 2.7:1 panorama when the figure runs over time (train graphs, Gantt charts, primal gap
+   curves), since those take the wide slots. The animated sketch in the prototype only illustrates the problem; it
+   is never the result.
 
 Twelve is a menu, not a plan. Build three or four and finish them properly; only finished studies appear on the site.
 

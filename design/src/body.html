@@ -1,0 +1,558 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="home" id="home">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="mark" href="#home" aria-label="Arda Noyan Karasoglu, home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8.2 10.2 3.2 19.2 5.2 21 14.2 14 21 5 17.2Z"/>
+          <path d="M10.2 3.2 12.2 11.4 21 14.2M12.2 11.4 5 17.2M4 8.2 12.2 11.4M12.2 11.4 14 21"/>
+        </svg>
+        <span>A. N. Karasoglu</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#studies">Studies</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#pieces">Pieces</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap grid about" aria-labelledby="name">
+      <figure class="portrait">
+        <div class="portrait-frame">
+          <div>
+            <svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <path d="M2 18V2h16M54 2h16v16M70 54v16H54M18 70H2V54"/>
+              <circle cx="36" cy="30" r="10"/><path d="M18 58c3-10 10-15 18-15s15 5 18 15"/>
+            </svg>
+            <p class="mono">[YOUR PORTRAIT] 4:5, natural light,<br>plain wall, looking slightly off camera</p>
+          </div>
+        </div>
+        <figcaption class="mono">Arda Noyan Karasoglu. Berlin, 2026.</figcaption>
+      </figure>
+
+      <div class="about-text">
+        <h1 class="name" id="name">Arda Noyan Karasoglu</h1>
+        <p class="role">Industrial engineer. Optimization and decision science.</p>
+        <div class="reach">
+          <span class="email" id="email-1">karasoglu@zib.de</span>
+          <button class="btn-text" type="button" data-copy="karasoglu@zib.de" id="copy-1">Copy email</button>
+          <a href="https://www.linkedin.com/in/ardanoyankarasoglu" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="intro">I build optimization models for decisions with hard constraints and uncertain inputs: mixed-integer and robust programs, and the data pipelines that feed them.</p>
+        <p>In 2026 I was a guest researcher at the Zuse Institute Berlin, in the Interactive Optimization and Learning Lab, working with Frank-Wolfe methods and the Boscia.jl solver. Before that I built an income prediction pipeline for a digital bank and moved branch reporting at DenizBank onto SQL.</p>
+        <a class="open-link" href="#contact">Open to data science, decision science and operations research roles in Berlin <span aria-hidden="true">&#8594;</span></a>
+        <ul class="facts mono" aria-label="Availability">
+          <li>Relocating to Berlin</li>
+          <li>Available now</li>
+          <li>No visa sponsorship required</li>
+        </ul>
+        <details class="more">
+          <summary>More about me</summary>
+          <p>I studied industrial engineering at Bilkent University in Ankara: an ABET-accredited programme taught in English, heavy on optimization modelling, stochastic models, statistics and simulation. I graduated in June 2026. I grew up in Adana. I speak Turkish natively, English at C1 (IELTS 7.0) and German at B1, and my German is improving steadily.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="work-h">Selected work</h2>
+          <p>Four projects, from research models to production reporting. Each one names the problem, the method, the result and my part in it.</p>
+        </div>
+
+        <article class="case grid" id="case-tfrt">
+          <div class="case-meta">
+            <p class="mono">2025 to 2026</p>
+            <p class="label" style="color: var(--chalk)">Research</p>
+            <p>Bilkent University, IE 490. Then the Zuse Institute Berlin.</p>
+          </div>
+          <div class="case-main">
+            <h3>Robust radiotherapy scheduling</h3>
+            <p class="case-sum">A schedule for head-and-neck radiotherapy that stays good when a patient's radiobiology is only known within a range.</p>
+            <div class="case-stat"><span class="stat-num">14.6%</span><span class="stat-label">price of robustness on a 35-fraction, five-organ instance</span></div>
+            <details class="case-more">
+              <summary>Read the case</summary>
+              <dl class="case-dl">
+                <dt>Problem</dt>
+                <dd>Temporally feathered radiation therapy (TFRT) rotates organ-sparing subplans across 35 daily fractions, so each organ at risk gets time to recover. The schedule depends on the linear-quadratic parameters <span class="math">&#945;</span> and <span class="math">&#946;</span>. They come from population studies and vary between patients, so a plan tuned to nominal values can be wrong for the person being treated.</dd>
+                <dt>Method</dt>
+                <dd>Each organ's (<span class="math">&#945;</span>, <span class="math">&#946;</span>) is an uncertain point in a polyhedral set: a box cut by <span class="math">&#945;/&#946;</span> ratio bounds. The model minimizes worst-case cell kill. With one subplan per fraction the quadratic dose term linearizes exactly, and LP duality turns the robust counterpart into a single MILP of polynomial size. A Bertsimas-Sim budget moves the plan from nominal to fully robust. Built in Pyomo, solved with Gurobi.</dd>
+                <dt>Result</dt>
+                <dd>On a five-organ, five-subplan, 35-fraction head-and-neck instance the price of robustness was 14.6%. Strong duality was checked against direct vertex enumeration. A two-stage adaptive variant recovered 3.2% from one mid-course re-imaging.</dd>
+                <dt>At ZIB</dt>
+                <dd>I reformulated the model as a min-max robust program for Boscia.jl, a branch-and-bound solver built on Frank-Wolfe methods. I smoothed the max terms with log-sum-exp, proved that the min-sum objective is schedule-invariant to remove a class of symmetric solutions, and traced the solver's main runtime cost to repeated linear-minimization oracle calls.</dd>
+                <dt>Credits</dt>
+                <dd>Advisor at Bilkent: Asst. Prof. Ay&#351;enur Karag&#246;z. At ZIB: the Interactive Optimization and Learning Lab.</dd>
+              </dl>
+            </details>
+            <p class="stack mono">Python &#183; Pyomo &#183; Gurobi &#183; Julia &#183; Boscia.jl &#183; FrankWolfe.jl</p>
+          </div>
+          <figure class="case-fig">
+            <div class="fig-well"><canvas id="fig-uset" role="img" aria-label="Schematic of the uncertainty set: a rectangle in the alpha-beta plane cut by two ratio bounds through the origin, with the worst case at a corner."></canvas></div>
+            <figcaption>Uncertainty set for one organ, schematic. A box in (<span class="math">&#945;</span>, <span class="math">&#946;</span>) cut by ratio bounds. The worst case sits at a corner, which is why duality makes the robust model tractable.</figcaption>
+          </figure>
+        </article>
+
+        <article class="case grid" id="case-income">
+          <div class="case-meta">
+            <p class="mono">2025 to 2026</p>
+            <p class="label">Industry</p>
+            <p>Hayat Finans with Bilkent University. Senior design, team of six.</p>
+          </div>
+          <div class="case-main">
+            <h3>Income prediction for a digital bank</h3>
+            <p class="case-sum">Replaced a rule-based income estimate in a digital bank's credit onboarding with a machine-learning pipeline.</p>
+            <div class="case-stat"><span class="stat-num">171% &#8594; 34%</span><span class="stat-label">test-set error (MAPE), old rule against LightGBM</span></div>
+            <details class="case-more">
+              <summary>Read the case</summary>
+              <dl class="case-dl">
+                <dt>Problem</dt>
+                <dd>The bank estimated applicants' income with a fixed multiplier. Errors were large, and credit limits followed them.</dd>
+                <dt>Method</dt>
+                <dd>A pipeline in R and tidymodels on 11,714 masked customer records, enriched with credit bureau (KKB) history and province-level data. Features came from exploratory analysis, such as a quadratic age term and an education-by-age interaction. LASSO, Elastic Net, Random Forest, XGBoost and LightGBM were compared under cross-validation.</dd>
+                <dt>Result</dt>
+                <dd>LightGBM performed best: test MAPE of 33.6% against 171.2% for the old rule, and R&#178; of about 0.50 on log-income. Delivered as auditable Quarto reports and an R Shiny decision-support tool.</dd>
+                <dt>Data</dt>
+                <dd>Customer data stays with the bank. The method can be shown on synthetic data.</dd>
+                <dt>Credits</dt>
+                <dd>Team of six. Academic advisor: Prof. Sava&#351; Dayan&#305;k. [YOUR PART: two lines on what you owned]</dd>
+              </dl>
+            </details>
+            <p class="stack mono">R &#183; tidymodels &#183; glmnet &#183; xgboost &#183; lightgbm &#183; Quarto &#183; Shiny</p>
+          </div>
+          <figure class="case-fig">
+            <div class="bars" role="img" aria-label="Test-set MAPE: 171.2 percent for the rule-based multiplier, 33.6 percent for LightGBM.">
+              <div class="bar-row"><span class="mono"><span>Rule-based multiplier</span><b>171.2%</b></span><div class="bar"><i style="width: 100%"></i></div></div>
+              <div class="bar-row"><span class="mono"><span>LightGBM</span><b>33.6%</b></span><div class="bar is-model"><i style="width: 19.6%"></i></div></div>
+            </div>
+            <figcaption>Mean absolute percentage error on the held-out test set. Lower is better. Both bars on one scale.</figcaption>
+          </figure>
+        </article>
+
+        <article class="case grid" id="case-reporting">
+          <div class="case-meta">
+            <p class="mono">2025</p>
+            <p class="label">Industry</p>
+            <p>DenizBank, Istanbul. Internship in branch financial performance and reporting.</p>
+          </div>
+          <div class="case-main">
+            <h3>Branch reporting, rebuilt on SQL</h3>
+            <p class="case-sum">Daily and monthly performance reporting for more than 50 branches, moved from manual spreadsheet work to queries.</p>
+            <div class="case-stat"><span class="stat-num">About 40%</span><span class="stat-label">less time to prepare the recurring reports</span></div>
+            <details class="case-more">
+              <summary>Read the case</summary>
+              <dl class="case-dl">
+                <dt>Work</dt>
+                <dd>Wrote SQL against the branch data warehouse for daily and monthly KPIs: rates, income, expenses and volumes. Automated the recurring Excel reporting, which cut preparation time by roughly 40% and removed error-prone manual steps.</dd>
+                <dt>Handover</dt>
+                <dd>Built Power BI views so branch managers could follow trends without waiting on the analytics team.</dd>
+              </dl>
+            </details>
+            <p class="stack mono">SQL &#183; Power BI &#183; Excel</p>
+          </div>
+          <figure class="case-fig">
+            <div class="big-figure" role="img" aria-label="Report preparation time before and after automation, relative: 100 before, about 60 after.">
+              <div class="pair" style="height: 150px">
+                <div class="col-bar"><i style="height: 120px"></i><span class="mono">Before</span></div>
+                <div class="col-bar after"><i style="height: 72px"></i><span class="mono">After, about &#8722;40%</span></div>
+              </div>
+            </div>
+            <figcaption>Preparation time for the recurring reports, relative. Same scale for both columns.</figcaption>
+          </figure>
+        </article>
+
+        <article class="case grid" id="case-pvhane">
+          <div class="case-meta">
+            <p class="mono">2026</p>
+            <p class="label">Product</p>
+            <p>Independent. Working prototype.</p>
+          </div>
+          <div class="case-main">
+            <h3>PVhane: rooftop solar layouts in the browser</h3>
+            <p class="case-sum">A web app that takes a solar dealer from an address to a roof layout, live kWp totals and an annual yield estimate.</p>
+            <details class="case-more">
+              <summary>Read the case</summary>
+              <dl class="case-dl">
+                <dt>How it works</dt>
+                <dd>Search an address on satellite imagery and draw the roofs. The layout engine, written in TypeScript, packs modules into arbitrary roof polygons around setbacks and obstacles, models pitched and flat-rack mounting with row pitch from the limit-angle rule, and searches grid offsets for the best fit. PVGIS 5.3 gives the annual yield.</dd>
+                <dt>Status</dt>
+                <dd>Working prototype. It grew out of my internship at K&#305;van&#231; Energy, and a dealer pilot has been proposed to the company.</dd>
+              </dl>
+            </details>
+            <p class="stack mono">TypeScript &#183; Next.js &#183; React &#183; MapLibre GL &#183; Terra Draw &#183; proj4 &#183; zod &#183; Vitest &#183; Playwright</p>
+            <a class="enter" href="#piece-roof">See the packing search in Pieces <span aria-hidden="true">&#8594;</span></a>
+          </div>
+          <figure class="case-fig">
+            <div class="big-figure">
+              <ol class="mono" style="margin: 0; padding-left: 1.4em; display: grid; gap: 10px; color: var(--stone)">
+                <li>Search an address on satellite imagery</li>
+                <li>Draw the roofs, setbacks and obstacles</li>
+                <li>Automatic module layout, live kWp</li>
+                <li>Annual yield from PVGIS 5.3</li>
+              </ol>
+            </div>
+            <figcaption>The dealer's path through the app.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="studies" aria-labelledby="studies-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="studies-h">Studies</h2>
+          <p>Small reproductions of published optimization work from the Zuse Institute Berlin, rebuilt from scratch on toy instances to learn the method. Each study credits the original authors and says exactly what I built.</p>
+        </div>
+        <div class="sgroups">
+          <section class="sgroup" aria-labelledby="sg-solver">
+            <header class="sgroup-head">
+              <span class="sgroup-n mono">01</span>
+              <h3 class="sgroup-title label" id="sg-solver">Inside the solver</h3>
+              <span class="sgroup-count mono">5 studies<span class="swipe-hint"> &#183; swipe</span></span>
+            </header>
+            <div class="sgrid" data-label="Inside the solver, scrolls sideways">
+              <article class="scard wide" id="study-s10">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S10</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="abtest" role="img" aria-label="Sketch: two solver settings timed again and again on a loaded machine. Wall time keeps changing which one looks faster; counted work gives the same answer every run."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>Can you trust an A/B benchmark?</h4>
+                    <p class="scredit">After <em>Deterministic Benchmarking in Shared Environments</em> by Ghannam, Kamp, Mexi, Pfetsch and Pokutta (ZIB, TU Berlin, TU Darmstadt).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">Run two solver settings again and again on a loaded machine and count how often wall time flips the verdict. Then measure work instead of time, with instruction counts and a small loop and call counter, and show the verdict stops flipping.</p>
+                    <p class="stags mono">Experiment design &#183; benchmarking</p>
+                  </div>
+                </div>
+              </article>
+              <article class="scard" id="study-s6">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S6</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="bandit" role="img" aria-label="Sketch: a bandit spreads calls over five heuristics and shifts toward the one that pays off most often."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>Choosing heuristics with bandits inside a MIP solver</h4>
+                    <p class="scredit">After <em>Adaptive Algorithmic Behavior for Solving MIP</em> by Hendel, Miltenberger and Witzig (ZIB, Forschungscampus MODAL).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">An adaptive large neighbourhood search on an open MIP solver that picks between repair heuristics with &#949;-greedy, UCB and Exp3, and measures how fast each strategy finds good solutions.</p>
+                    <p class="stags mono">Bandits &#183; LNS &#183; SCIP</p>
+                  </div>
+                </div>
+              </article>
+              <article class="scard" id="study-s8">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S8</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="steiner" role="img" aria-label="Sketch: a graph with seven terminals and a tree that connects them through a few extra nodes."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>Steiner trees by branch-and-cut</h4>
+                    <p class="scredit">After <em>SCIP-Jack: Advances in Solving Steiner Tree Problems and Variants</em> by Koch, Gamrath, Maher, Rehfeldt and Shinano (ZIB, MODAL).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">The directed cut formulation with max-flow separation, a few classic reduction tests and the prize-collecting variant, on small public SteinLib instances.</p>
+                    <p class="stags mono">Branch-and-cut &#183; reductions</p>
+                  </div>
+                </div>
+              </article>
+              <article class="scard" id="study-s7">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S7</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="conflict" role="img" aria-label="Sketch: a branch-and-bound tree in which one infeasible node teaches a rule that prunes a later node."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>What conflict analysis buys a MIP solver</h4>
+                    <p class="scredit">After the conflict analysis work of Witzig, Berthold and Heinz (ZIB, with FICO).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">Switch conflict analysis on and off in SCIP over a small benchmark set and compare nodes and time with shifted geometric means. Then a toy branch-and-bound that learns from infeasible nodes.</p>
+                    <p class="stags mono">Benchmarking &#183; branch-and-bound</p>
+                  </div>
+                </div>
+              </article>
+              <article class="scard" id="study-s11">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S11</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="pump" role="img" aria-label="Sketch: a feasibility pump that rounds a point, projects it back onto the feasible region and repeats until the rounded point is feasible."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>A feasibility pump and a tabu search, CPU and GPU</h4>
+                    <p class="scredit">After <em>CHAP: A Hybrid GPU-CPU MIP Heuristic</em> by Mexi, Berthold, Gleixner, Koch, Pokutta and colleagues (ZIB, with FICO).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">Two primal heuristics for binary programs that share one solution pool: a feasibility pump on the CPU and a flip-based tabu search whose move scores are computed in parallel on a GPU.</p>
+                    <p class="stags mono">Heuristics &#183; GPU &#183; PyTorch</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="sgroup" aria-labelledby="sg-transport">
+            <header class="sgroup-head">
+              <span class="sgroup-n mono">02</span>
+              <h3 class="sgroup-title label" id="sg-transport">Transport</h3>
+              <span class="sgroup-count mono">4 studies<span class="swipe-hint"> &#183; swipe</span></span>
+            </header>
+            <div class="sgrid" data-label="Transport, scrolls sideways">
+              <article class="scard wide" id="study-s1">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S1</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="timetable" role="img" aria-label="Sketch: a time-distance diagram of trains in both directions on a single-track line, meeting only at stations."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>Timetabling a single-track line</h4>
+                    <p class="scredit">After <em>Digitale Schiene: Microscopic Timetable Optimization</em> by Bornd&#246;rfer, Klug, Lindner and Reuther (ZIB, with DB Netz).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">A MIP that schedules about ten trains on one track, with headways and crossings only at stations, drawn as a time-distance diagram. Then the same line under fixed block and moving block, to compare capacity.</p>
+                    <p class="stags mono">MIP &#183; big-M ordering &#183; HiGHS</p>
+                  </div>
+                </div>
+              </article>
+              <article class="scard" id="study-s2">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S2</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="crew" role="img" aria-label="Sketch: crew pairings across three days, with pricing adding one new pairing at a time."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>Crew pairings by column generation</h4>
+                    <p class="scredit">After the airline crew scheduling work of Bornd&#246;rfer and colleagues (ZIB, the CS-OPT pairing optimizer).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">Generate legal pairings for a small flight schedule and solve the set-partitioning model. Then scale it with column generation and a resource-constrained shortest-path pricer.</p>
+                    <p class="stags mono">Set partitioning &#183; column generation</p>
+                  </div>
+                </div>
+              </article>
+              <article class="scard" id="study-s3">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S3</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="wind" role="img" aria-label="Sketch: a wind field and a route that bends with it, next to the straight line."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>Flight paths through a wind field</h4>
+                    <p class="scredit">After <em>Recent Advances in Flight Trajectory Optimization</em> by Blanco, Bornd&#246;rfer, Maristany and Schienle (ZIB, with Lufthansa Systems).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">Minimum-time and minimum-fuel paths on a grid with a synthetic wind field, using A* and a bi-objective label-setting search that returns the Pareto front.</p>
+                    <p class="stags mono">A* &#183; label setting &#183; Pareto</p>
+                  </div>
+                </div>
+              </article>
+              <article class="scard wide" id="study-s12">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S12</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="cargo" role="img" aria-label="Sketch: four workstations building pallets before the cut-off of each flight."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>Building air cargo pallets on time</h4>
+                    <p class="scredit">After <em>Flight Planning &amp; Air Cargo Management</em> by Blanco, Bornd&#246;rfer, Maristany de las Casas, Schienle, Weiser and colleagues (ZIB, with Lufthansa Systems).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">Schedule the build-up of cargo pallets for outbound flights with limited workstations, batching pallets of the same flight, with a MIP and then a logic-based Benders decomposition.</p>
+                    <p class="stags mono">Scheduling &#183; Benders</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="sgroup" aria-labelledby="sg-science">
+            <header class="sgroup-head">
+              <span class="sgroup-n mono">03</span>
+              <h3 class="sgroup-title label" id="sg-science">Learning, health and science</h3>
+              <span class="sgroup-count mono">3 studies<span class="swipe-hint"> &#183; swipe</span></span>
+            </header>
+            <div class="sgrid" data-label="Learning, health and science, scrolls sideways">
+              <article class="scard wide-md" id="study-s4">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S4</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="pruning" role="img" aria-label="Sketch: a grid of weights in which half are removed and the rest are adjusted."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>Pruning a small language model, then repairing it locally</h4>
+                    <p class="scredit">After <em>A Free Lunch in LLM Compression: Revisiting Retraining after Pruning</em> by Wagner, Roux, Zimmer and Pokutta (ZIB IOL Lab, 2025).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">Magnitude-prune a small open model to 50% sparsity, reconstruct each block to match the dense model's activations, and compare perplexity before and after.</p>
+                    <p class="stags mono">PyTorch &#183; pruning &#183; least squares</p>
+                  </div>
+                </div>
+              </article>
+              <article class="scard" id="study-s5">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S5</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="surgery" role="img" aria-label="Sketch: three operating rooms over five days with random surgery durations; overtime shown in red."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>Operating-room days under uncertain durations</h4>
+                    <p class="scredit">After <em>IBOSS: Information-Based Optimization of Surgery Schedules</em> by Bieker, Bornd&#246;rfer, Conrad, Dellnitz, Rams, Sagnol and Tesch (ZIB, with Charit&#233; and partners).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">Assign surgeries with random durations to rooms and days with a sample-average MIP, and compare overtime and idle time against a simple rule in simulation.</p>
+                    <p class="stags mono">Stochastic MIP &#183; simulation</p>
+                  </div>
+                </div>
+              </article>
+              <article class="scard" id="study-s9">
+                <div class="splate">
+                  <p class="splate-bar mono"><span class="scode">S9</span><span class="skind">sketch</span><span class="schip"><span class="sr-only">Status: </span>Planned</span></p>
+                  <canvas data-art="markov" role="img" aria-label="Sketch: three clusters of states on a ring, with particles flowing mostly one way round."></canvas>
+                </div>
+                <div class="stext">
+                  <div class="shead">
+                    <h4>Finding cycles in a non-reversible Markov chain</h4>
+                    <p class="scredit">After <em>Mixed-Integer Programming for Cycle Detection in Nonreversible Markov Processes</em> by Beckenbach, Fackeldey, Grever, Eifler, Witzig, Gleixner and Weber (ZIB, with FU Berlin).</p>
+                  </div>
+                  <div class="sbody">
+                    <p class="swhat">Group the states of a synthetic chain with a circulating flow into a cycle of clusters that carries the most net flow, linearise the quadratic terms, and compare with a spectral clustering baseline.</p>
+                    <p class="stags mono">MINLP &#183; linearisation &#183; clustering</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+        <p class="study-note mono">Shown as planned in this concept. The plates are live sketches of each problem, not results. On the live site a study appears only once it is finished, with its code, its result and the link to the original work.</p>
+      </div>
+    </section>
+
+    <section class="section" id="timeline" aria-labelledby="tl-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="tl-h">Timeline</h2>
+          <p>Research, industry, projects and education, newest first. Filter by kind.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter the timeline">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="n">8</span></button>
+          <button class="chip" type="button" data-filter="research" aria-pressed="false">Research<span class="n">2</span></button>
+          <button class="chip" type="button" data-filter="industry" aria-pressed="false">Industry<span class="n">4</span></button>
+          <button class="chip" type="button" data-filter="project" aria-pressed="false">Projects<span class="n">1</span></button>
+          <button class="chip" type="button" data-filter="education" aria-pressed="false">Education<span class="n">1</span></button>
+        </div>
+        <ol class="tl">
+          <li data-cat="project"><span class="tl-date">Sep 2026 to now</span><span class="tl-title">PVhane, rooftop solar design web app</span><span class="tl-org">Independent product</span><span class="tl-tag">Project</span></li>
+          <li data-cat="research"><span class="tl-date">Jul to Oct 2026</span><span class="tl-title">Guest researcher, Interactive Optimization and Learning Lab</span><span class="tl-org">Zuse Institute Berlin. Berlin</span><span class="tl-tag">Research</span></li>
+          <li data-cat="education"><span class="tl-date">Jun 2026</span><span class="tl-title">B.Sc. Industrial Engineering</span><span class="tl-org">Bilkent University. Ankara</span><span class="tl-tag">Education</span></li>
+          <li data-cat="industry"><span class="tl-date">Sep 2025 to Jun 2026</span><span class="tl-title">Senior design project: income prediction</span><span class="tl-org">Hayat Finans with Bilkent. Ankara</span><span class="tl-tag">Industry</span></li>
+          <li data-cat="research"><span class="tl-date">2025 to 2026</span><span class="tl-title">Robust radiotherapy scheduling (IE 490)</span><span class="tl-org">Bilkent University. Ankara</span><span class="tl-tag">Research</span></li>
+          <li data-cat="industry"><span class="tl-date">Jul to Sep 2025</span><span class="tl-title">Data analyst and finance reporting intern</span><span class="tl-org">DenizBank. Istanbul</span><span class="tl-tag">Industry</span></li>
+          <li data-cat="industry"><span class="tl-date">Jun to Aug 2024</span><span class="tl-title">Project management intern, solar development</span><span class="tl-org">K&#305;van&#231; Energy. Adana and Mersin</span><span class="tl-tag">Industry</span></li>
+          <li data-cat="industry"><span class="tl-date">2022</span><span class="tl-title">Finance intern</span><span class="tl-org">QNB Finansbank. Istanbul</span><span class="tl-tag">Industry</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="pieces" aria-labelledby="pieces-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="pieces-h">Pieces</h2>
+          <p>Small interactive works made from the mathematics I use at work. They are computed live in your browser.</p>
+        </div>
+        <div class="pieces">
+          <article class="piece" id="piece-hull">
+            <a class="plate-link" href="#integer-hull" aria-label="Enter the Integer Hull room">
+              <div class="plate"><img id="hull-thumb" alt="A white marble polytope with blue-grey veins, cut into facets, floating among faint lattice points." src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" /></div>
+            </a>
+            <h3>Integer Hull</h3>
+            <p class="mono">2026 &#183; WebGL</p>
+            <p>A block of marble is cut by valid inequalities until every corner is an integer point. This is how a cutting-plane method solves an integer program.</p>
+            <a class="enter" href="#integer-hull">Enter the room <span aria-hidden="true">&#8594;</span></a>
+          </article>
+          <article class="piece" id="piece-zigzag">
+            <div class="plate">
+              <canvas id="zigzag" role="img" aria-label="Frank-Wolfe iterates moving inside a polygon toward a target point. Move the pointer over the plate to move the target."></canvas>
+              <div class="plate-ui">
+                <span class="mono" id="zz-read">40 steps</span>
+                <button class="plate-btn" type="button" id="zz-mode" aria-pressed="false">Away steps: off</button>
+              </div>
+            </div>
+            <h3>Zigzag</h3>
+            <p class="mono">2026 &#183; Canvas</p>
+            <p>Frank-Wolfe chasing a point you choose. Plain steps zigzag along the boundary. Away steps drop the wrong corner and walk straight in.</p>
+          </article>
+          <article class="piece" id="piece-roof">
+            <div class="plate">
+              <canvas id="roof" role="img" aria-label="A roof outline with a setback line, a chimney and a grid of solar modules packed inside."></canvas>
+              <div class="plate-ui">
+                <span class="mono" id="roof-read">modules</span>
+                <button class="plate-btn" type="button" id="roof-new">New roof</button>
+              </div>
+            </div>
+            <h3>Roof Packing</h3>
+            <p class="mono">2026 &#183; Canvas</p>
+            <p>Modules packed into a roof around a setback and a chimney. The search tries 256 grid offsets and keeps the layout that fits the most. A sketch of the idea behind PVhane.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-h">
+      <div class="wrap contact-big">
+        <h2 id="contact-h" class="label" style="margin: 0; color: var(--ink-2); font-weight: 400">Contact</h2>
+        <p class="contact-email" id="email-2">karasoglu@zib.de</p>
+        <div class="contact-row">
+          <button class="btn-text" type="button" data-copy="karasoglu@zib.de" id="copy-2">Copy email</button>
+          <a href="https://www.linkedin.com/in/ardanoyankarasoglu" target="_blank" rel="noopener">LinkedIn</a>
+          <span class="mono" style="color: var(--ink-2)">Relocating to Berlin. Available now. No visa sponsorship required.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&#169; 2026 Arda Noyan Karasoglu</span>
+      <span>Set in Marcellus, Instrument Sans and IBM Plex Mono. The pieces are computed in your browser.</span>
+    </div>
+  </footer>
+</div>
+
+<section class="exhibit" id="integer-hull" aria-label="Integer Hull, an interactive piece">
+  <div class="stage">
+    <div class="stage-canvas" id="hull-stage" role="img" aria-label="A white marble polytope that is cut, plane by plane, until it becomes the integer hull: every corner lands on a lattice point."></div>
+    <div class="opt-label" id="opt-label" aria-hidden="true"></div>
+    <div class="nogl" id="nogl"><p>This piece needs WebGL, which is turned off or unavailable in this browser.</p></div>
+  </div>
+  <div class="ex-top">
+    <a class="back" href="#pieces"><span aria-hidden="true">&#8592;</span> A. N. Karasoglu <span class="mono">Pieces, 1 of 3</span></a>
+    <p class="hint mono">Drag to turn the stone. Click it to make the next cut.</p>
+  </div>
+  <div class="ex-bottom">
+    <div class="wall-label">
+      <h1>Integer Hull</h1>
+      <p class="meta mono">Arda Noyan Karasoglu, 2026. WebGL, computed in real time.</p>
+      <p class="desc">A block of feasible solutions is cut by valid inequalities. Each cut removes a fractional corner and never an integer point. Once the best corner is an integer point the program is solved, and the remaining cuts finish the integer hull: every corner of the stone lands on the lattice.</p>
+      <p class="readout mono" id="readout" aria-live="polite"><span class="phase">Relaxation</span></p>
+    </div>
+    <div class="scrub">
+      <div class="scrub-row">
+        <button class="ctrl" type="button" id="play">Pause</button>
+        <div class="track" id="track">
+          <div class="rail"></div><div class="fill" id="fill"></div>
+          <div id="ticks"></div>
+          <input type="range" id="scrub" min="0" max="10" step="1" value="0" aria-label="Solver progress, from the relaxation to the integer hull">
+          <div class="knob" id="knob"></div>
+        </div>
+        <button class="ctrl" type="button" id="newblock">New block</button>
+      </div>
+      <div class="scrub-legend mono"><span>Relaxation</span><span id="legend-solved">Solved</span><span>Integer hull</span></div>
+    </div>
+  </div>
+</section>

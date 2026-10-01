@@ -2,6 +2,9 @@
 
 This file is the brief for rebuilding Arda's portfolio from scratch. Read all of it before writing code. The visual
 reference is `design/concept.html` (a working, single-file prototype of the home page and the Integer Hull room).
+Its readable sources are in `design/src/` (`geometry.js`, `hull-scene.js`, `pieces2d.js`, `studies-art.js`, `app.js`,
+`style.css`, `body.html`); `concept.html` is those files concatenated, plus the room's plate still as a data URI,
+so read the sources rather than the bundle.
 When this brief and the prototype disagree, this brief wins. When Arda's own words in the chat disagree with both, Arda wins.
 
 ---
@@ -13,7 +16,7 @@ When this brief and the prototype disagree, this brief wins. When Arda's own wor
 - **The 30-second test:** a recruiter who lands on `/` must find, without scrolling past the second screen: who he is, which roles he wants, three projects with real numbers, the email, and the CV.
 - **Concept, "wall and room":** a calm, light plaster wall for the person and the work. Every interactive piece hangs on the wall as a dark plate and opens into its own night room.
 - **Signature piece, "Integer Hull":** a WebGL marble polytope that is cut by valid inequalities until every corner is an integer point. It is the cutting-plane method, and it is also how a sculptor works: removing everything that is not the piece.
-- **Studies:** small, honest reproductions of published ZIB work (bandit-driven solver heuristics, trustworthy A/B benchmarking, conflict analysis, GPU heuristics, Steiner trees, rail timetabling, crew pairings, flight paths, air cargo build-up, LLM pruning, surgery scheduling, Markov chain cycles) that Arda builds himself on toy data. Full credit to the original authors; a study shows on the site only when it is finished. Build briefs: `studies/STUDIES.md`.
+- **Studies:** small, honest reproductions of published ZIB work (bandit-driven solver heuristics, trustworthy A/B benchmarking, conflict analysis, GPU heuristics, Steiner trees, rail timetabling, crew pairings, flight paths, air cargo build-up, LLM pruning, surgery scheduling, Markov chain cycles) that Arda builds himself on toy data. On the wall they form a drawer of small night plates, one per study, each showing that study's real result. Full credit to the original authors; a study shows on the site only when it is finished. Build briefs: `studies/STUDIES.md`.
 - **Out of scope for v1 (Arda's decision):** paintings, sculptures and client websites. Keep a disabled `/studio` route behind a flag for later.
 
 ---
@@ -46,7 +49,7 @@ Everything above the fold serves the first row. Depth lives one click away (case
 
 **Wall (home, case pages, CV).** Cool plaster ground, ink text, hairline rules, inscriptional display type for names and titles, a humanist-grotesk for reading, mono for dates, tags and data. Asymmetric 12-column grid. Lots of air. One accent: sanguine (red chalk), used sparingly for marks and active states, never for large fills on the wall.
 
-**Plates.** Every piece appears on the wall as a dark plate (night ground, 4:3.4), like a framed photograph. Plates hold live 2D sketches (Zigzag, Roof Packing) or a still of a WebGL room (Integer Hull).
+**Plates.** Every piece appears on the wall as a dark plate (night ground, 4:3.4), like a framed photograph. Plates hold live 2D sketches (Zigzag, Roof Packing) or a still of a WebGL room (Integer Hull). Studies use smaller plates of the same kind, each with a label bar inside the plate (7.3a).
 
 **Room (each piece's own page).** Full-screen night room. The object sits in a field of faint lattice points. A wall label sits bottom-left (title, artist and year, medium, short text, live readout). A solver timeline (scrubber) sits bottom-right. A back link top-left, a one-line instruction top-right.
 
@@ -192,9 +195,11 @@ Rules: "My part" is mandatory and specific. Formulations come from Arda's report
 ### 6.3 Studies
 
 Studies live in `content/studies.ts`:
-`{ slug, title, credit, originalUrl, status: "planned" | "in-progress" | "done", whatIBuilt, result, figure, repoUrl }`.
+`{ code, slug, group: "solver" | "transport" | "science", title, credit, originalUrl, status: "planned" | "in-progress" | "done", whatIBuilt, tags, sketch, result, figure, repoUrl }`.
 
-- Only `done` studies render in production. A `done` study must have `credit`, `originalUrl`, `whatIBuilt`, `result` (with the instance size) and `repoUrl`, or the build fails.
+- Only `done` studies render in production. A `done` study must have `credit`, `originalUrl`, `whatIBuilt`, `result` (with the instance size), `figure` and `repoUrl`, or the build fails.
+- `figure` is the real result from Arda's repo, exported for the plate as described in `studies/STUDIES.md` (rule 8). `sketch` names the study's generative sketch, ported from `design/src/studies-art.js` (one module per study, same `init`, `draw(ctx, w, h, t, state)` and `still` API). A sketch illustrates the problem; it is never shown as a result.
+- With `NEXT_PUBLIC_SHOW_PLANNED=1` (local development only) planned studies render with their sketch and a dashed "Planned" chip, exactly as in the prototype, so the layout can be reviewed with all twelve. Never in production or preview builds.
 - The credit line names the original work and its authors as published ("After *Title* by A, B and C (ZIB, with Partner)"). The section intro says these are reproductions on toy data for learning.
 - Titles are Arda's own descriptive titles (as in the prototype), never the original paper title presented as his.
 - The twelve candidate studies and how to build each are in `studies/STUDIES.md`. Arda will build three or four of them. Arda builds them in separate repos, one Claude Code session per study, then adds the entry here.
@@ -224,8 +229,17 @@ Figures, all drawn to scale and theme-token coloured:
 - **DenizBank:** two columns, before and after (relative), "about −40%".
 - **PVhane:** the four-step path as an ordered list in mono on night.
 
-### 7.3a Studies
-Studies are grouped under small mono labels by theme (Inside the solver, Transport, Learning, health and science); a group with no finished study is hidden. Row grid (from the prototype): status in columns 1 to 2 (mono, dashed lattice mark while planned), main in 3 to 9 (title in Marcellus 1.375rem, credit line in ink-2 with the original title in italics, "What I built" in body text), method tags in 10 to 12 (mono, right-aligned). A done study adds a small dark figure well (its figure from the repo) and two links: "Code" and "Original work". At 760px everything stacks. Hide the whole section while no study is done.
+### 7.3a Studies (a drawer of small night plates)
+The reference is the prototype's Studies section (`design/concept.html#studies`, all twelve shown there as planned, with sketches).
+
+- **Groups.** One block per theme, in this order: Inside the solver, Transport, Learning, health and science. Header row: two-digit index in sanguine mono (01, 02, 03, renumbered when a group is hidden), the theme as an uppercase mono label, the count ("2 studies") right-aligned in mono ink-2, hairline below. A group with no finished study is hidden. The whole section and its nav link are hidden while no study is done.
+- **Grid.** Three columns on desktop, two at 1040px and below. Row gap `clamp(36px, 4vw, 56px)`, column gap as the page grid. Every plate in a group has the height of a single-column plate at 0.8 of its width, set with container units on the grid (`container-type: inline-size`; `height: calc((100cqw - (cols - 1) * gap) / cols * 0.8)`), so a card spanning two columns reads as a panorama with the same height as its neighbours.
+- **Which cards are wide** (span 2), by the number n of finished studies in the group. Three columns: n = 1, a feature card across all three columns with the plate in columns 1 to 2 and the text in column 3; n = 2, wide then single; n = 3, three singles; n = 4, wide and single, then single and wide; n = 5, wide and single, then three singles. Two columns: n = 1, one wide card; n = 2, two singles; n = 3, wide then two singles; n = 4, wide, two singles, wide; n = 5, wide, then two rows of two. Give the wide slot to the study whose figure is a timeline or a chart over time.
+- **Card.** Plate on top, text 18px below. Plate: the room's night radial gradient, 2px radius, a 1px inset hairline at 4% stone. A label bar inside the top of the plate, in mono: the code in stone ("S10"), the kind in dust ("result"; "sketch" on planned cards in development), and the status chip on the right (planned: dashed outline and hollow diamond, "Planned"; done: solid sanguine diamond and outline, "Finished"). The figure fills the plate below the bar; nothing is drawn under the bar.
+- **Text.** Title as h4 in Marcellus 1.375rem with balanced wrapping; credit line in 0.8125rem ink-2 with the original title in italics; "What I built" in 0.9375rem; method tags in mono ink-2; then the links "Code" and "Original work" (and "Read the study" once `/studies/[slug]` ships in v1.1). Wide and feature cards split the text into two columns: title and credit, then description, tags and links.
+- **Plate content.** A done study shows its real result figure, labelled "result", and the result line under the description states the instance size. The generative sketch only appears on planned cards in development and, in v1.1, on the study page under the label "Sketch of the problem".
+- **760px and below.** Each group becomes a horizontal drawer: cards at 84% of the width, `scroll-snap-type: x mandatory` with `scroll-snap-align: start`, the drawer bleeding to the screen edges (negative gutter margin, gutter padding, `scroll-padding-inline` equal to the gutter), scrollbar hidden, `overscroll-behavior-x: contain`. The count wraps under the label and gains " · swipe". The drawer gets `tabindex="0"`, `role="region"` and an aria-label ("Transport, scrolls sideways") only while it actually overflows, so desktop keyboard users get no dead tab stop. Plates are 4:3.3. No horizontal scroll on the page itself.
+- **Motion.** All study canvases run through one `StudyPlate` client component: device-pixel-ratio sizing, one shared 30 fps loop, drawing only the plates in view (IntersectionObserver), paused while the tab is hidden, and each sketch's fixed `still` frame under reduced motion. Each canvas has `role="img"` and an aria-label that says what it shows. No hover zoom while cards are not links; once they link to study pages, use the Pieces hover (figure scales to 1.025).
 
 ### 7.4 Timeline
 Filter chips (All, Research, Industry, Projects, Education) with counts, `aria-pressed`, filtering by `data-cat`. Rows: date (mono, 2 columns), title (Marcellus 1.25rem, 5 columns), organisation and place (3 columns), tag (2 columns, right, lattice mark, research tags in sanguine). At 760px: date and tag on one line, title and org below. Newest first. Entries exactly as in the prototype. Each row links to its case page or piece when one exists.
@@ -249,7 +263,7 @@ Title "Infeasible". Text: "No point satisfies all of these constraints. The page
 
 ## 8. The Integer Hull room (signature piece)
 
-Port the prototype's implementation (`IH` geometry module and `HullScene`) to TypeScript. The logic is correct and tested in the prototype; keep it, improve the structure.
+Port the prototype's implementation (`IH` in `design/src/geometry.js` and `HullScene` in `design/src/hull-scene.js`) to TypeScript. The logic is correct and tested in the prototype; keep it, improve the structure.
 
 ### 8.1 Files
 ```
@@ -321,6 +335,8 @@ Plate to room: View Transitions API with a shared `view-transition-name` on the 
 - **Zigzag (Frank-Wolfe).** Heptagon; objective ½‖x − t‖² with the target t under the pointer (idle: slow Lissajous drift that crosses the boundary); 40 iterations from vertex 0 with exact line search; plain steps versus away steps with an active set and drop steps; draws level sets clipped to the polygon, the path, iterates, the last oracle answer and the target; readout "40 steps · gap 3.1e-3" (or "< 1e-6"). Toggle "Away steps: on/off" with `aria-pressed`.
 - **Roof Packing.** Random convex roof (trapezoid or rectangle, 10.5 to 14 m eave), 0.5 m setback by convex offset, a chimney with 0.3 m clearance, 1.134 × 1.722 m modules with 0.02 m gaps, 256 grid offsets searched with a 7 ms per offset animation, best layout kept; readout "n modules · x.x kWp" at 430 Wp. "New roof" button. Label it as an illustration of the idea, not the production engine.
 - **Uncertainty set** and **bars**: as in 7.3.
+- **Study sketches.** The twelve sketches in `design/src/studies-art.js` (A/B verdict flips, bandit shares, Steiner tree, conflict learning, feasibility pump, train graph, crew pairings, wind routing, cargo build-up, pruning grid, operating-room days, Markov ring). Port them as one module each under `components/studies/sketches/`, typed, unchanged in behaviour.
+
 All 2D canvases: device-pixel-ratio aware, redraw on resize, colours from tokens, paused off-screen, static under reduced motion.
 
 ---
@@ -354,16 +370,16 @@ All 2D canvases: device-pixel-ratio aware, redraw on resize, colours from tokens
 - [ ] Integer Hull: geometry tests green for all 30 presets; scrubbing to the end shows "Integer hull" and "Gap 0.0%"; click cuts; Escape returns; reduced motion opens on the final state; WebGL-off shows the still.
 - [ ] Timeline filters, copy buttons, details and links work with keyboard only.
 - [ ] Old routes redirect. `/Karasoglu_Arda_CV.pdf` serves the new PDF.
-- [ ] No study renders unless it is done; every rendered study has the credit line, the original-work link and the repo link.
+- [ ] No study renders unless it is done; every rendered study has the credit line, the original-work link, the repo link and a result figure on its plate (never a sketch in production). Study drawers swipe at 390px with no page overflow.
 - [ ] Lighthouse and axe results attached to the PR.
 
 ---
 
 ## 12. Workflow (phases and checkpoints)
 
-0. **Read and plan.** Read this file. Open `design/concept.html` with the Playwright MCP at 1440×900 and 390×844, take screenshots, and click through: timeline filter, Zigzag toggle, New roof, Enter the room, scrub, New block, Escape. Inspect the repo. Report: what you will delete, the exact package versions (checked with Context7), and any conflict with this brief. Create branch `v2`.
+0. **Read and plan.** Read this file. Open `design/concept.html` with the Playwright MCP at 1440×900 and 390×844, take screenshots, and click through: timeline filter, the Studies plates (and a swipe through one drawer at 390px), Zigzag toggle, New roof, Enter the room, scrub, New block, Escape. Inspect the repo. Report: what you will delete, the exact package versions (checked with Context7), and any conflict with this brief. Create branch `v2`.
 1. **Wall, static.** Tokens, fonts, layout shell, content layer, header, About, Selected work rows, Timeline, Pieces (static stills), Contact, footer. **Checkpoint:** screenshots at 390, 768 and 1440 next to the prototype's; wait for Arda's "go".
-2. **Wall, interactive.** Copy buttons, filters, Zigzag and Roof Packing plates, uncertainty-set figure, hover and focus states.
+2. **Wall, interactive.** Copy buttons, filters, Zigzag and Roof Packing plates, uncertainty-set figure, the `StudyPlate` component with the twelve sketches (shown with `NEXT_PUBLIC_SHOW_PLANNED=1`), the Studies drawers, hover and focus states.
 3. **Integer Hull.** Geometry in TS with tests first, then the scene, controls, label, fallback, reduced motion, plate still, transition. **Checkpoint:** a short screen recording or a screenshot sequence of one full solve; wait for "go".
 4. **Case pages, CV, 404, colophon,** redirects, OG images, sitemap, JSON-LD.
 5. **QA.** Playwright e2e and visual screenshots, axe, Lighthouse, reduced-motion pass, text-only facts audit, em-dash and banned-phrase scan.
