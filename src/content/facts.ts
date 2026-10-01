@@ -17,7 +17,7 @@ export type Fact = {
   /* Why this still needs sign-off, or a conflict worth knowing about. */
   note?: string;
   /* For "confirm" facts: strings that, found in a production page, mean the
-     fact leaked past the gate (scripts/facts-audit.mjs checks the build). */
+     fact leaked past the gate (scripts/publish-audit.mjs checks the build). */
   audit?: readonly string[];
 };
 

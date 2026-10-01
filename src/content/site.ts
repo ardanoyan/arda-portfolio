@@ -8,6 +8,8 @@ import type { FactKey } from "@/content/facts";
 
 export const nav = [
   { label: "Work", href: "/#work" },
+  /* hidden while no study is visible (brief 5); see SiteHeader */
+  { label: "Studies", href: "/#studies" },
   { label: "Timeline", href: "/#timeline" },
   { label: "Pieces", href: "/#pieces" },
   { label: "Contact", href: "/#contact" },

@@ -1,14 +1,18 @@
 /*
-  Facts audit (brief sections 1 and 11): no "confirm" fact may render in a
-  production build. Scans every prerendered page for each such fact's value
-  and its audit strings. Run after `next build`:
-    npm run audit:facts
-  Exits 1 and lists the leaks if anything is found.
+  Publish audit: what a production build may show (brief sections 1 and 11).
+  - Facts: no "confirm" fact renders. Every prerendered page is scanned for
+    each such fact's value and its audit strings.
+  - Studies: no study renders unless it is done, and with none done there is
+    no Studies section and no nav link to it.
+  Run after `next build`:
+    npm run audit:publish
+  Exits 1 and lists every leak.
 */
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { facts } from "../src/content/facts.ts";
+import { studies } from "../src/content/studies.ts";
 
 const APP = new URL("../.next/server/app", import.meta.url).pathname;
 
@@ -50,6 +54,18 @@ for (const file of files) {
   }
 }
 
+/* studies: only done ones, and no section or link while there are none */
+const done = studies.filter((s) => s.status === "done");
+for (const file of files) {
+  const raw = readFileSync(file, "utf8");
+  const name = file.slice(APP.length + 1);
+  for (const s of studies.filter((s) => s.status !== "done")) {
+    if (text(raw).includes(s.title)) leaks.push(`${name}: study ${s.id} "${s.title}" is ${s.status}`);
+  }
+  if (!done.length && /id="studies"|href="\/#studies"/.test(raw)) leaks.push(`${name}: Studies section or link with no study done`);
+}
+
+console.log(`publish audit: ${files.length} pages, ${done.length} of ${studies.length} studies done`);
 console.log(`facts audit: ${files.length} pages, ${Object.values(facts).filter((f) => f.status === "confirm").length} facts awaiting sign-off`);
 if (leaks.length) {
   console.log(leaks.map((l) => `  LEAK ${l}`).join("\n"));

@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "e2e": "playwright test",
-    "audit:facts": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/facts-audit.mjs"
+    "audit:publish": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/publish-audit.mjs"
   },
   "dependencies": {
     "next": "16.3.8",

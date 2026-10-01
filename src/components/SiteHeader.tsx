@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { PolytopeMark } from "@/components/PolytopeMark";
 import { nav } from "@/content/site";
+import { hasVisibleStudies } from "@/lib/studies";
 import styles from "./SiteHeader.module.css";
 
 export function SiteHeader() {
+  const items = nav.filter((item) => item.href !== "/#studies" || hasVisibleStudies());
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
@@ -12,7 +14,7 @@ export function SiteHeader() {
           <span className={styles.wordmark}>A. N. Karasoglu</span>
         </Link>
         <nav aria-label="Primary" className={styles.nav}>
-          {nav.map((item) => (
+          {items.map((item) => (
             <Link key={item.href} href={item.href} className={styles.link}>
               {item.label}
             </Link>
