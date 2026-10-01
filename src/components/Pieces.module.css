@@ -23,7 +23,14 @@
   gap: clamp(20px, 2.6vw, 36px);
 }
 
-.plate {
+/* Integer Hull still: the only plate that scales on hover (brief 7.5). */
+.stillLink {
+  display: block;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.still {
   aspect-ratio: 4 / 3.4;
   background: var(--night);
   border: 1px solid var(--night-rule);
@@ -33,11 +40,16 @@
   transition: transform 400ms var(--ease-out);
 }
 
-.item:hover .plate {
+.stillLink:hover .still {
   transform: scale(1.025);
 }
 
-.plateNote {
+.stillLink:focus-visible {
+  outline: 2px solid var(--chalk);
+  outline-offset: 3px;
+}
+
+.stillNote {
   font-family: var(--mono);
   font-size: 0.6875rem;
   letter-spacing: 0.14em;

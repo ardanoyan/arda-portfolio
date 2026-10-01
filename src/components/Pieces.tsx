@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { pieces } from "@/content/site";
+import { ZigzagPlate } from "@/components/pieces/ZigzagPlate";
+import { RoofPackingPlate } from "@/components/pieces/RoofPackingPlate";
 import styles from "./Pieces.module.css";
 
 export function Pieces() {
@@ -11,13 +13,27 @@ export function Pieces() {
       <ul className={styles.grid}>
         {pieces.plates.map((plate) => (
           <li key={plate.slug} className={styles.item}>
-            <div className={styles.plate}>
-              <span className={styles.plateNote}>[PLATE] {plate.title}</span>
-            </div>
+            {plate.slug === "zigzag" ? (
+              <ZigzagPlate />
+            ) : plate.slug === "roof-packing" ? (
+              <RoofPackingPlate />
+            ) : (
+              <Link
+                href="/pieces/integer-hull"
+                className={styles.stillLink}
+                aria-label="Enter the Integer Hull room"
+              >
+                <div className={styles.still}>
+                  <span className={styles.stillNote}>
+                    [PLATE STILL] generated in phase 3
+                  </span>
+                </div>
+              </Link>
+            )}
             <h3 className={styles.plateTitle}>{plate.title}</h3>
             <p className={styles.meta}>{plate.meta}</p>
             <p className={styles.description}>{plate.description}</p>
-            {plate.slug === "integer-hull" ? (
+            {plate.linkText ? (
               <p>
                 <Link href="/pieces/integer-hull" className={styles.link}>
                   {plate.linkText}

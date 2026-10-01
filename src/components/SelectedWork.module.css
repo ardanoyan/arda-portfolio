@@ -104,13 +104,14 @@
 }
 
 .wellInner {
-  aspect-ratio: 4 / 3.4;
+  aspect-ratio: 4 / 3;
   background: var(--night);
   border: 1px solid var(--night-rule);
   border-radius: 2px;
   display: grid;
-  place-items: center;
-  padding: 16px;
+  place-items: stretch;
+  padding: 0;
+  overflow: hidden;
 }
 
 .wellNote {

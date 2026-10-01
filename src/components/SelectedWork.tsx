@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { workRows } from "@/content/site";
+import { Figure } from "@/components/figures/Figure";
 import styles from "./SelectedWork.module.css";
 
 export function SelectedWork() {
@@ -41,9 +42,7 @@ export function SelectedWork() {
 
             <div className={styles.well}>
               <div className={styles.wellInner}>
-                <span className={styles.wellNote}>
-                  [FIGURE] {row.figure}
-                </span>
+                <Figure kind={row.figure} />
               </div>
               <p className={styles.wellCaption}>{row.figureCaption}</p>
             </div>
