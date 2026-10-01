@@ -1,7 +1,10 @@
 /*
   Copy, ported verbatim from design/concept.html (brief section 6).
-  Numbers and claims that need sourcing live in facts.ts, not here.
+  Numbers and claims that need sourcing live in facts.ts, not here; copy
+  that quotes them names the facts it rests on, so the gate can hide it.
 */
+
+import type { FactKey } from "@/content/facts";
 
 export const nav = [
   { label: "Work", href: "/#work" },
@@ -36,9 +39,13 @@ export type WorkRow = {
   summary: string;
   bigFigure?: string;
   bigFigureLabel?: string;
+  /* the facts the big figure and its label quote */
+  bigFigureFacts?: readonly FactKey[];
   stack: string;
   figureCaption: string;
   figure: "uncertainty" | "bars" | "columns" | "path";
+  /* the facts the figure plots, if it plots any numbers */
+  figureFacts?: readonly FactKey[];
 };
 
 export const workRows: WorkRow[] = [
@@ -53,6 +60,7 @@ export const workRows: WorkRow[] = [
     bigFigure: "14.6%",
     bigFigureLabel:
       "price of robustness on a 35-fraction, five-organ instance",
+    bigFigureFacts: ["tfrtPriceOfRobustness", "tfrtInstance"],
     stack: "Python · Pyomo · Gurobi · Julia · Boscia.jl · FrankWolfe.jl",
     figureCaption:
       "Uncertainty set for one organ, schematic. A box in (α, β) cut by ratio bounds. The worst case sits at a corner, which is why duality makes the robust model tractable.",
@@ -68,10 +76,12 @@ export const workRows: WorkRow[] = [
       "Replaced a rule-based income estimate in a digital bank's credit onboarding with a machine-learning pipeline.",
     bigFigure: "171% → 34%",
     bigFigureLabel: "test-set error (MAPE), old rule against LightGBM",
+    bigFigureFacts: ["hayatMape"],
     stack: "R · tidymodels · glmnet · xgboost · lightgbm · Quarto · Shiny",
     figureCaption:
       "Mean absolute percentage error on the held-out test set. Lower is better. Both bars on one scale.",
     figure: "bars",
+    figureFacts: ["hayatMape"],
   },
   {
     slug: "branch-reporting-sql",
@@ -84,10 +94,12 @@ export const workRows: WorkRow[] = [
       "Daily and monthly performance reporting for more than 50 branches, moved from manual spreadsheet work to queries.",
     bigFigure: "About 40%",
     bigFigureLabel: "less time to prepare the recurring reports",
+    bigFigureFacts: ["denizSaving"],
     stack: "SQL · Power BI · Excel",
     figureCaption:
       "Preparation time for the recurring reports, relative. Same scale for both columns.",
     figure: "columns",
+    figureFacts: ["denizSaving"],
   },
   {
     slug: "pvhane",
@@ -228,8 +240,7 @@ export const pieces = {
 
 export const contact = {
   label: "Contact",
-  availabilityLine:
-    "Relocating to Berlin. Available now. No visa sponsorship required.",
+  /* the availability line is built from facts in Contact.tsx */
 } as const;
 
 export const footer = {

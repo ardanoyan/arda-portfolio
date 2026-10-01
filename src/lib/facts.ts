@@ -14,12 +14,26 @@ const isDev = process.env.NODE_ENV !== "production";
 export function fact(key: FactKey): string | null {
   const entry = facts[key];
   if (entry.status === "confirmed") return entry.value;
-  return isDev ? `${entry.value} [CONFIRM]` : null;
+  return isDev ? `${entry.value} ${CONFIRM_MARK}` : null;
 }
 
 /** True when the fact is safe to render in the current build. */
 export function hasFact(key: FactKey): boolean {
   return fact(key) !== null;
+}
+
+export const CONFIRM_MARK = "[CONFIRM]";
+
+export type Gate = "show" | "mark" | "hide";
+
+/**
+ * For copy that quotes several facts at once, such as a headline number and
+ * its label: "show" when all are confirmed, otherwise "mark" in development
+ * (render with CONFIRM_MARK) and "hide" in production.
+ */
+export function gate(keys: readonly FactKey[], dev: boolean = isDev): Gate {
+  if (keys.every((k) => facts[k].status === "confirmed")) return "show";
+  return dev ? "mark" : "hide";
 }
 
 /** Every fact still awaiting sign-off, for the build report. */

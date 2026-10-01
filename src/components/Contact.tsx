@@ -1,7 +1,15 @@
 import { CopyEmail } from "@/components/CopyEmail";
 import { contact } from "@/content/site";
 import { facts } from "@/content/facts";
+import { fact } from "@/lib/facts";
 import styles from "./Contact.module.css";
+
+/* "Relocating to Berlin. Available now. No visa sponsorship required." with
+   the last sentence held back until the work-authorisation wording is confirmed. */
+const availability = [facts.locationLine.value, facts.availability.value, fact("workAuth")]
+  .filter(Boolean)
+  .map((s) => `${s}.`)
+  .join(" ");
 
 export function Contact() {
   return (
@@ -20,7 +28,7 @@ export function Contact() {
           LinkedIn
         </a>
       </div>
-      <p className={styles.availability}>{contact.availabilityLine}</p>
+      <p className={styles.availability}>{availability}</p>
     </section>
   );
 }

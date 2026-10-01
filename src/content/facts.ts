@@ -16,6 +16,9 @@ export type Fact = {
   status: FactStatus;
   /* Why this still needs sign-off, or a conflict worth knowing about. */
   note?: string;
+  /* For "confirm" facts: strings that, found in a production page, mean the
+     fact leaked past the gate (scripts/facts-audit.mjs checks the build). */
+  audit?: readonly string[];
 };
 
 export const facts = {
@@ -57,6 +60,7 @@ export const facts = {
     value: "No visa sponsorship required",
     source: "CV 2026",
     status: "confirm",
+    audit: ["sponsorship"],
     note: "Public wording needs Arda's sign-off.",
   },
 
@@ -76,6 +80,7 @@ export const facts = {
       "Reformulated a TFRT planning model as a min-max robust program, implemented in Julia on Boscia.jl and FrankWolfe.jl; log-sum-exp smoothing of the max terms; proof of schedule-invariance of the min-sum objective (removes a symmetry class); traced the main runtime cost to repeated linear-minimization oracle calls",
     source: "CV 2026",
     status: "confirm",
+    audit: ["log-sum-exp", "schedule-invariance", "symmetry class", "oracle call"],
     note: "How much of the unpublished ZIB work may be described in public.",
   },
 
@@ -83,16 +88,19 @@ export const facts = {
     value: "five organs at risk, five subplans, 35 fractions, head-and-neck",
     source: "old site /research",
     status: "confirm",
+    audit: ["35-fraction", "five-organ", "35 fractions", "five organs"],
   },
   tfrtPriceOfRobustness: {
     value: "14.6%",
     source: "old site /research",
     status: "confirm",
+    audit: ["14.6"],
   },
   tfrtAdaptiveGain: {
     value: "3.2% from one mid-course re-imaging",
     source: "old site /research",
     status: "confirm",
+    audit: ["3.2%", "re-imaging"],
   },
   tfrtAdvisor: {
     value: "Asst. Prof. Ayşenur Karagöz (Bilkent)",
@@ -104,12 +112,14 @@ export const facts = {
     value: "11,714 masked customer records",
     source: "HYFGT poster",
     status: "confirm",
+    audit: ["11,714", "11714"],
   },
   hayatMape: {
     value:
       "171.2% (rule-based multiplier) to 33.6% (LightGBM), held-out test set",
     source: "HYFGT poster",
     status: "confirm",
+    audit: ["171%", "171.2", "33.6", "34%"],
   },
   hayatR2: {
     value: "R² about 0.50 on log-income (LightGBM)",
@@ -125,6 +135,7 @@ export const facts = {
     value: "[YOUR PART]",
     source: "Arda",
     status: "confirm",
+    audit: ["[YOUR PART]"],
     note: "Missing. Two lines on what Arda personally did, mandatory per 6.2.",
   },
 
@@ -177,6 +188,7 @@ export const facts = {
     value: "Turkish native; English C1 (IELTS 7.0); German B1, improving",
     source: "brief and prototype",
     status: "confirm",
+    audit: ["German at B1", "German B1", "B1"],
     note: "Brief and prototype say B1; both CVs on file say A2. Needs Arda.",
   },
 } satisfies Record<string, Fact>;
