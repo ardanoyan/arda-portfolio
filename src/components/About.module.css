@@ -1,0 +1,147 @@
+.section {
+  padding-block: clamp(40px, 7vw, 88px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--col-gap);
+  align-items: end;
+}
+
+.portraitWrap {
+  grid-column: 1 / span 5;
+  margin: 0;
+}
+
+.portrait {
+  aspect-ratio: 4 / 5;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.portraitNote {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-align: center;
+  max-width: 34ch;
+}
+
+.caption {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+.text {
+  grid-column: 7 / span 6;
+}
+
+.name {
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+}
+
+.reach {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.linkedin {
+  font-size: 0.9375rem;
+}
+
+.intro {
+  margin-top: 26px;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+.body {
+  margin-top: 16px;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.openTo {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration-color: var(--chalk);
+  text-underline-offset: 4px;
+}
+
+.openTo span {
+  color: var(--chalk);
+}
+
+.facts {
+  margin-top: 22px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+}
+
+.facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--chalk);
+}
+
+.more {
+  margin-top: 26px;
+}
+
+.more summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.more p {
+  margin-top: 12px;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+@media (max-width: 1040px) {
+  .text {
+    grid-column: 6 / span 7;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .portraitWrap {
+    grid-column: 1 / -1;
+    max-width: 340px;
+  }
+  .text {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
-import { nav, site } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
+
+/* Routes are added here as each page lands (brief section 5). */
+const routes = ["/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["/", ...nav.map((n) => n.href)];
-  return routes.map((path) => ({
-    url: `${site.url}${path === "/" ? "" : path}`,
-    changeFrequency: "monthly",
-    priority: path === "/" ? 1 : 0.7,
+  return routes.map((route) => ({
+    url: `${siteUrl}${route}`,
+    changeFrequency: "monthly" as const,
+    priority: route === "/" ? 1 : 0.7,
   }));
 }

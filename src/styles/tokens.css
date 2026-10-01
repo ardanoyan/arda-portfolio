@@ -1,0 +1,33 @@
+/* Design tokens, ported verbatim from design/concept.html (brief section 4). */
+
+:root {
+  /* wall */
+  --paper: #ecece9;      /* cool plaster ground */
+  --paper-2: #e1e1dd;    /* wells, portrait frame */
+  --ink: #151617;        /* text, 15.3:1 on paper */
+  --ink-2: #55585c;      /* secondary text, 6.0:1 on paper */
+  --rule: #c9c9c4;       /* hairlines */
+  --chalk: #a8432b;      /* sanguine on paper, 5.1:1 */
+
+  /* night: plates and rooms */
+  --night: #0b0c0d;
+  --night-2: #131517;
+  --stone: #e8e6e1;      /* text on night, 15.7:1 */
+  --dust: #a19f9a;       /* secondary on night, 7.4:1 */
+  --night-rule: #26292c;
+  --chalk-night: #d46e54; /* sanguine on night, 5.7:1 */
+
+  /* type, wired to next/font variables with the brief's fallback stacks */
+  --display: var(--font-marcellus), "Optima", "Candara", "Segoe UI", serif;
+  --text: var(--font-instrument-sans), "Helvetica Neue", "Segoe UI", sans-serif;
+  --mono: var(--font-ibm-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --math: var(--font-stix-two-text), "Times New Roman", serif;
+
+  /* rhythm */
+  --gutter: clamp(16px, 4vw, 56px);
+  --col-gap: clamp(16px, 2vw, 28px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* layout */
+  --container: 1360px;
+}

@@ -1,0 +1,25 @@
+.footer {
+  border-top: 1px solid var(--rule);
+  margin-top: clamp(64px, 10vw, 140px);
+}
+
+.inner {
+  padding-block: 28px;
+  display: flex;
+  gap: 12px 32px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.line,
+.colophon {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+.colophon a {
+  color: var(--ink);
+}

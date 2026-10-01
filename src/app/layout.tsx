@@ -1,77 +1,91 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import {
+  Marcellus,
+  Instrument_Sans,
+  IBM_Plex_Mono,
+  STIX_Two_Text,
+} from "next/font/google";
+import "@/styles/global.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SmoothScroll } from "@/components/SmoothScroll";
-import { site } from "@/lib/site";
+import { facts } from "@/content/facts";
 
-const fraunces = Fraunces({
+const marcellus = Marcellus({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  weight: "400",
+  variable: "--font-marcellus",
   display: "swap",
 });
 
-const manrope = Manrope({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  weight: ["400", "500", "600"],
+  variable: "--font-instrument-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
+const stixTwoText = STIX_Two_Text({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-stix-two-text",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
   title: {
-    default: "Arda Noyan Karaşoğlu",
-    template: "%s · Arda Noyan Karaşoğlu",
+    default: "Arda Noyan Karasoglu",
+    template: "%s, Arda Noyan Karasoglu",
   },
   description:
-    "Industrial engineer working across optimization, quantitative finance, and design. Guest researcher at the Zuse Institute Berlin.",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: site.url,
-    siteName: site.name,
-    title: "Arda Noyan Karaşoğlu",
-    description:
-      "Industrial engineer working across optimization, quantitative finance, and design.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Arda Noyan Karaşoğlu",
-    description:
-      "Industrial engineer working across optimization, quantitative finance, and design.",
-  },
+    "Industrial engineer. Optimization and decision science. Mixed-integer and robust programs, and the data pipelines that feed them.",
   robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: facts.name.value,
+    jobTitle: "Industrial engineer",
+    email: `mailto:${facts.email.value}`,
+    knowsAbout: [
+      "Mixed-integer optimization",
+      "Robust optimization",
+      "Operations research",
+      "Decision science",
+    ],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Bilkent University",
+    },
+    sameAs: [facts.linkedin.value],
+  };
+
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${marcellus.variable} ${instrumentSans.variable} ${ibmPlexMono.variable} ${stixTwoText.variable}`}
     >
-      <body className="flex min-h-full flex-col">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-bone"
-        >
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <a href="#main" className="skip">
           Skip to content
         </a>
-        <SmoothScroll />
         <SiteHeader />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
+        <main id="main">{children}</main>
         <SiteFooter />
       </body>
     </html>

@@ -1,0 +1,54 @@
+.header {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  letter-spacing: 0.01em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 30px);
+  flex-wrap: wrap;
+}
+
+.link {
+  text-decoration: none;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  padding-block: 4px;
+  border-bottom: 1px solid transparent;
+}
+
+.link:hover {
+  border-bottom-color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .inner {
+    padding-block: 10px;
+  }
+  .nav {
+    width: 100%;
+  }
+}
