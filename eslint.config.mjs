@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The kit's prototype sources: reference material, not site code.
+    "design/**",
+    // Playwright output.
+    "test-results/**",
   ]),
 ]);
 

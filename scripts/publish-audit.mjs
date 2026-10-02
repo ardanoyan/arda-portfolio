@@ -60,7 +60,7 @@ for (const file of files) {
   const raw = readFileSync(file, "utf8");
   const name = file.slice(APP.length + 1);
   for (const s of studies.filter((s) => s.status !== "done")) {
-    if (text(raw).includes(s.title)) leaks.push(`${name}: study ${s.id} "${s.title}" is ${s.status}`);
+    if (text(raw).includes(s.title)) leaks.push(`${name}: study ${s.code} "${s.title}" is ${s.status}`);
   }
   if (!done.length && /id="studies"|href="\/#studies"/.test(raw)) leaks.push(`${name}: Studies section or link with no study done`);
 }

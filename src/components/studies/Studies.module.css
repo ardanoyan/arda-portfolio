@@ -1,0 +1,346 @@
+/* Studies (brief 7.3a), ported from the prototype's `.sgroup`, `.sgrid`, `.scard`, `.splate`. */
+
+.section {
+  padding-block: clamp(40px, 6vw, 80px);
+  border-top: 1px solid var(--rule);
+}
+
+/* title left, intro right, as the prototype's section head */
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  margin-bottom: clamp(28px, 4vw, 56px);
+  align-items: end;
+}
+
+.title {
+  grid-column: 1 / span 5;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.02;
+}
+
+.intro {
+  grid-column: 7 / span 6;
+  color: var(--ink-2);
+  max-width: 58ch;
+}
+
+/* ---------- groups ---------- */
+
+.group + .group {
+  margin-top: clamp(52px, 6vw, 88px);
+}
+
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 12px;
+  margin-bottom: clamp(20px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.index,
+.groupTitle,
+.count {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+}
+
+.index {
+  color: var(--chalk);
+  font-variant-numeric: tabular-nums;
+}
+
+.groupTitle {
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--ink-2);
+  white-space: nowrap;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.swipe {
+  display: none;
+}
+
+/* ---------- grid: every plate as tall as a single-column plate, so wide ones read as panoramas ---------- */
+
+.grid {
+  --cols: 3;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: clamp(36px, 4vw, 56px) var(--col-gap);
+}
+
+.grid:focus-visible {
+  outline: 2px solid var(--chalk);
+  outline-offset: 3px;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 18px;
+  min-width: 0;
+}
+
+.card[data-span3="2"] {
+  grid-column: span 2;
+}
+
+/* one finished study in a group: plate in columns 1 to 2, text in column 3 */
+.card[data-span3="3"] {
+  grid-column: span 3;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto;
+  column-gap: var(--col-gap);
+  align-items: start;
+}
+
+.card[data-span3="3"] .plate {
+  grid-column: 1 / span 2;
+}
+
+.plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 2px;
+  height: calc((100cqw - (var(--cols) - 1) * var(--col-gap)) / var(--cols) * 0.8);
+  background: radial-gradient(130% 100% at 50% 38%, #17191c 0%, var(--night) 68%);
+  color: var(--stone);
+  box-shadow: inset 0 0 0 1px rgba(232, 230, 225, 0.04);
+}
+
+/* the label bar sits inside the plate; nothing is drawn under it */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--dust);
+}
+
+.code {
+  color: var(--stone);
+  font-weight: 500;
+}
+
+.kind {
+  color: var(--dust);
+}
+
+.chip {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 9px;
+  border: 1px dashed rgba(232, 230, 225, 0.3);
+  border-radius: 999px;
+  color: var(--dust);
+  line-height: 1;
+}
+
+.chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--dust);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.chip[data-done] {
+  border-style: solid;
+  border-color: var(--chalk-night);
+  color: var(--stone);
+}
+
+.chip[data-done]::before {
+  background: var(--chalk-night);
+  border-color: var(--chalk-night);
+}
+
+.canvas {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+}
+
+.figure {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 8px 14px 14px;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- text ---------- */
+
+.text {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.card[data-span3="2"] .text {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
+.textHead,
+.textBody {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+
+.studyTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.credit {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.what {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.result {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.tags {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+.links {
+  display: flex;
+  gap: 18px;
+}
+
+.note {
+  display: block;
+  margin-top: clamp(32px, 4vw, 48px);
+  max-width: 90ch;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 1040px: two columns ---------- */
+
+@media (max-width: 1040px) {
+  .grid {
+    --cols: 2;
+  }
+  .card[data-span3] {
+    grid-column: auto;
+    grid-template-columns: none;
+    grid-template-rows: auto 1fr;
+  }
+  .card[data-span3="3"] .plate {
+    grid-column: auto;
+  }
+  .card[data-span3] .text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card[data-span2="2"] {
+    grid-column: span 2;
+  }
+  .card[data-span2="2"] .text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 760px: one swipeable drawer per group, bleeding to the screen edge ---------- */
+
+@media (max-width: 760px) {
+  .title,
+  .intro {
+    grid-column: 1 / -1;
+  }
+  .head {
+    row-gap: 12px;
+  }
+  .swipe {
+    display: inline;
+  }
+  .groupHead {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .count {
+    flex-basis: 100%;
+    margin-left: calc(2ch + 14px);
+  }
+  .grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 4px;
+    scroll-padding-inline: var(--gutter);
+  }
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+  .card[data-span3],
+  .card[data-span2] {
+    grid-column: auto;
+    scroll-snap-align: start;
+  }
+  .card[data-span2] .text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plate {
+    height: auto;
+    aspect-ratio: 4 / 3.3;
+  }
+}
