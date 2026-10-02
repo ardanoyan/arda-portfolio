@@ -1,40 +1,62 @@
 .section {
-  padding-block: clamp(40px, 6vw, 80px);
+  padding-block: var(--section-pad);
   border-top: 1px solid var(--rule);
-}
-
-.title {
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
-  line-height: 1.02;
-  margin-bottom: clamp(24px, 3vw, 44px);
 }
 
 .rows {
   display: grid;
-  gap: clamp(36px, 5vw, 72px);
+  gap: 0;
 }
 
 .row {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--col-gap);
-  padding-top: clamp(24px, 3vw, 40px);
+  column-gap: var(--col-gap);
+  row-gap: 24px;
+  /* the rule sits midway between rows (prototype .case) */
+  padding-block: clamp(32px, 4vw, 48px);
   border-top: 1px solid var(--rule);
 }
 
+/* the section head already closes the space above the first row */
+.row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.row:last-child {
+  padding-bottom: 0;
+}
+
+/* year in mono, kind as a label (Research in sanguine), organisation in the reading face */
 .meta {
   grid-column: 1 / span 3;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
   color: var(--ink-2);
 }
 
+.year {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.kind {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kindResearch {
+  color: var(--chalk);
+}
+
 .org {
-  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .main {
@@ -56,16 +78,18 @@
 }
 
 .summary {
-  margin-top: 12px;
-  color: var(--ink-2);
-  max-width: 58ch;
+  margin-top: 16px;
+  font-size: 1.0625rem;
+  max-width: 56ch;
 }
 
+/* the number and what it means read as one unit (prototype .case-stat) */
 .figureBlock {
-  margin-top: 22px;
+  margin-top: 16px;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
 }
 
 .bigFigure {
@@ -76,14 +100,16 @@
 }
 
 .figureLabel {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
   color: var(--ink-2);
-  max-width: 40ch;
+  max-width: 30ch;
 }
 
 .read {
   display: inline-block;
-  margin-top: 20px;
+  margin-top: 16px;
+  padding-block: 5px;
   text-underline-offset: 4px;
 }
 
@@ -91,8 +117,13 @@
   color: var(--chalk);
 }
 
+.cross {
+  display: inline-block;
+  margin-top: 16px;
+}
+
 .stack {
-  margin-top: 14px;
+  margin-top: 16px;
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.02em;
@@ -114,6 +145,11 @@
   overflow: hidden;
 }
 
+/* a list, not a chart: the well hugs it instead of a mostly empty 4:3 block */
+.fitContent {
+  aspect-ratio: auto;
+}
+
 .wellNote {
   font-family: var(--mono);
   font-size: 0.6875rem;
@@ -133,8 +169,9 @@
   .meta {
     grid-column: 1 / -1;
     flex-direction: row;
-    gap: 18px;
+    gap: 4px 18px;
     flex-wrap: wrap;
+    align-items: baseline;
   }
   .main {
     grid-column: 1 / span 7;
@@ -148,5 +185,9 @@
   .main,
   .well {
     grid-column: 1 / -1;
+  }
+  /* year and kind on one line, the organisation on its own */
+  .org {
+    flex-basis: 100%;
   }
 }

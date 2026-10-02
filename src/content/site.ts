@@ -32,6 +32,13 @@ export const about = {
     "I speak Turkish natively, English at C1 (IELTS 7.0) and German at B1, and my German is improving steadily.",
 } as const;
 
+/* Section intros, verbatim from the prototype's section heads. The work intro's
+   second sentence ("Each one names the problem, the method, the result and my
+   part in it.") returns with the case pages in phase 4, once every case has
+   its "My part" (hayatMyPart is still a placeholder). */
+export const workIntro = "Four projects, from research models to production reporting.";
+export const timelineIntro = "Research, industry, projects and education, newest first. Filter by kind.";
+
 export type WorkRow = {
   slug: string;
   year: string;
@@ -46,6 +53,8 @@ export type WorkRow = {
   stack: string;
   figureCaption: string;
   figure: "uncertainty" | "bars" | "columns" | "path";
+  /* a link from the row to a related piece (brief 6.2: PVhane to Roof Packing) */
+  crossLink?: { text: string; href: string };
   /* the facts the figure plots, if it plots any numbers */
   figureFacts?: readonly FactKey[];
 };
@@ -115,6 +124,7 @@ export const workRows: WorkRow[] = [
       "TypeScript · Next.js · React · MapLibre GL · Terra Draw · proj4 · zod · Vitest · Playwright",
     figureCaption: "The dealer's path through the app.",
     figure: "path",
+    crossLink: { text: "See the packing search in Pieces", href: "/#piece-roof-packing" },
   },
 ];
 
@@ -249,4 +259,5 @@ export const footer = {
   copyright: "© 2026 Arda Noyan Karasoglu",
   colophon:
     "Set in Marcellus, Instrument Sans and IBM Plex Mono. The pieces are computed in your browser.",
+  lastUpdated: "Last updated",
 } as const;

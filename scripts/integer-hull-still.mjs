@@ -1,6 +1,6 @@
 /*
   Regenerates the Integer Hull plate still (brief 8.10): the final integer
-  hull with the ghost and vertex dots, UI hidden, 760x646 at 2x, transparent
+  hull with the ghost and vertex dots, UI hidden, 760x646 at 1x, transparent
   so it sits on the plate's and the room's own gradient. next/image serves
   it as AVIF and WebP.
 
@@ -8,6 +8,10 @@
   stone's size by height) and the still is the centre 760x646 crop. The room
   shows it at 646/900 of the stage height, centred, so it lies exactly under
   the live stone.
+
+  1x on purpose: WebGL draws the ghost and the lattice one device pixel wide,
+  so a 2x still shrunk onto the ~390px plate loses them (brief 8.10 asks for
+  them visible).
 
   Needs the dev server on :3000 and Google Chrome.
     node scripts/integer-hull-still.mjs
@@ -23,7 +27,7 @@ const STILL = { width: 760, height: 646 };
 const browser = await chromium.launch({ channel: "chrome" });
 const page = await browser.newPage({
   viewport: { width: VIEW.width, height: VIEW.height },
-  deviceScaleFactor: 2,
+  deviceScaleFactor: 1,
   /* reduced motion opens the room on the final state, with no turntable */
   reducedMotion: "reduce",
 });

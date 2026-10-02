@@ -1,42 +1,41 @@
 .section {
-  padding-block: clamp(40px, 6vw, 80px);
+  padding-block: var(--section-pad);
   border-top: 1px solid var(--rule);
 }
 
-.title {
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
-  line-height: 1.02;
-}
-
 .chips {
-  margin-top: 22px;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
+/* the pressed filter is a solid ink chip (prototype .chip), so its state reads at a glance */
 .chip {
   border: 1px solid var(--rule);
   background: transparent;
+  color: var(--ink);
   border-radius: 999px;
-  padding: 5px 14px;
-  font-size: 0.8125rem;
+  padding: 7px 14px;
+  min-height: 36px;
+  font: 500 0.8125rem/1 var(--text);
   cursor: pointer;
 }
 
+.chip:hover {
+  border-color: var(--ink-2);
+}
+
 .chip[aria-pressed="true"] {
-  border-color: var(--chalk);
-  color: var(--chalk);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
 }
 
 .count {
+  margin-left: 6px;
   font-family: var(--mono);
   font-size: 0.6875rem;
-  color: var(--ink-2);
-}
-
-.chip[aria-pressed="true"] .count {
-  color: var(--chalk);
+  opacity: 0.7;
 }
 
 .rows {
@@ -44,6 +43,7 @@
   padding: 0;
   list-style: none;
   display: grid;
+  border-bottom: 1px solid var(--rule);
 }
 
 .row {
@@ -51,7 +51,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--col-gap);
   align-items: baseline;
-  padding-block: 16px;
+  padding-block: 18px;
   border-top: 1px solid var(--rule);
 }
 
@@ -68,6 +68,7 @@
   font-family: var(--display);
   font-size: 1.25rem;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 .rowTitle a {
@@ -81,7 +82,7 @@
 
 .org {
   grid-column: span 3;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--ink-2);
 }
 
@@ -110,8 +111,10 @@
   .date {
     grid-column: 1;
   }
+  /* brief 7.4: date and tag on one line, title and org below */
   .tag {
     grid-column: 2;
+    grid-row: 1;
   }
   .rowTitle,
   .org {

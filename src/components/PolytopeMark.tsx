@@ -1,5 +1,6 @@
-/* Site mark: a small polytope line drawing (brief section 4, "small marks"). */
-export function PolytopeMark({ size = 20 }: { size?: number }) {
+/* Site mark: the prototype's small cut polytope (brief section 4, "small marks";
+   design/src/body.html, header). */
+export function PolytopeMark({ size = 22 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -7,13 +8,12 @@ export function PolytopeMark({ size = 20 }: { size?: number }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1"
+      strokeWidth="1.15"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M12 2.4 20.4 7.6v8.8L12 21.6 3.6 16.4V7.6z" />
-      <path d="M12 2.4 12 12m0 0 8.4 4.4M12 12 3.6 16.4" opacity="0.55" />
-      <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+      <path d="M4 8.2 10.2 3.2 19.2 5.2 21 14.2 14 21 5 17.2Z" />
+      <path d="M10.2 3.2 12.2 11.4 21 14.2M12.2 11.4 5 17.2M4 8.2 12.2 11.4M12.2 11.4 14 21" />
     </svg>
   );
 }

@@ -1,10 +1,10 @@
 .footer {
   border-top: 1px solid var(--rule);
-  margin-top: clamp(64px, 10vw, 140px);
+
 }
 
 .inner {
-  padding-block: 28px;
+  padding-block: 28px 40px;
   display: flex;
   gap: 12px 32px;
   flex-wrap: wrap;
@@ -14,12 +14,25 @@
 
 .line,
 .colophon {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.updated {
+  white-space: nowrap;
+}
+
+.date {
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.02em;
-  color: var(--ink-2);
 }
 
 .colophon a {
   color: var(--ink);
+}
+
+.colophon a:hover {
+  color: var(--chalk);
 }

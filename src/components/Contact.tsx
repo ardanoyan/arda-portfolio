@@ -12,23 +12,30 @@ const availability = [facts.locationLine.value, facts.availability.value, fact("
   .join(" ");
 
 export function Contact() {
+  const [local, domain] = facts.email.value.split("@");
   return (
-    <section id="contact" className={`container ${styles.section}`}>
-      <p className={styles.label}>{contact.label}</p>
-      <p className={styles.email}>
-        <a href={`mailto:${facts.email.value}`}>{facts.email.value}</a>
-      </p>
-      <div className={styles.row}>
-        <CopyEmail email={facts.email.value} />
-        <a
-          href={facts.linkedin.value}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LinkedIn
-        </a>
+    <section id="contact" className={styles.section}>
+      <div className="container">
+        <p className={styles.label}>{contact.label}</p>
+        <p className={styles.email}>
+          {/* a long address breaks at the @ on phones, never inside the domain */}
+          <a id="contact-email" href={`mailto:${facts.email.value}`}>
+            {local}
+            <wbr />@{domain}
+          </a>
+        </p>
+        <div className={styles.row}>
+          <CopyEmail email={facts.email.value} showAddress={false} targetId="contact-email" />
+          <a
+            href={facts.linkedin.value}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <span className={styles.availability}>{availability}</span>
+        </div>
       </div>
-      <p className={styles.availability}>{availability}</p>
     </section>
   );
 }

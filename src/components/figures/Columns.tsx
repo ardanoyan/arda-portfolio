@@ -5,7 +5,7 @@
 
 const cols = [
   { label: "Before", value: 100, accent: false },
-  { label: "After, about \u2212 40%", value: 60, accent: true },
+  { label: "After, about \u221240%", value: 60, accent: true },
 ];
 
 export function Columns() {
@@ -27,17 +27,15 @@ export function Columns() {
               y={y}
               width="30"
               height={h}
-              fill={col.accent ? "var(--chalk-night)" : "var(--night-rule)"}
-              stroke={col.accent ? "none" : "var(--dust)"}
-              strokeWidth="0.5"
+              fill={col.accent ? "var(--chalk-night)" : "var(--dust)"}
             />
             <text
-              x={x + 15}
+              x={x}
               y="104"
               fill="var(--dust)"
               fontSize="6.5"
               fontFamily="var(--mono)"
-              textAnchor="middle"
+              textAnchor="start"
             >
               {col.label}
             </text>

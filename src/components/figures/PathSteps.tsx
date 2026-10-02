@@ -16,7 +16,7 @@ export function PathSteps() {
       style={{
         listStyle: "none",
         margin: 0,
-        padding: "18px 22px",
+        padding: "22px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -33,9 +33,7 @@ export function PathSteps() {
           key={step}
           style={{ display: "flex", alignItems: "center", gap: "10px" }}
         >
-          <span style={{ color: "var(--chalk-night)" }}>
-            {String(i + 1).padStart(2, "0")}
-          </span>
+          <span aria-hidden="true">{i + 1}.</span>
           <span>{step}</span>
         </li>
       ))}

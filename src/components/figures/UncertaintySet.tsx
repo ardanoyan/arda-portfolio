@@ -122,16 +122,25 @@ export function UncertaintySet() {
       ctx.arc(X(WORST[0]), Y(WORST[1]), 4.5, 0, Math.PI * 2);
       ctx.fill();
 
-      /* labels */
+      /* labels on a night halo, so no line strikes through them at any width */
       ctx.font = canvasFont(11, "--mono");
-      ctx.fillStyle = dust;
-      ctx.fillText("nominal", X(NOMINAL[0]) + 9, Y(NOMINAL[1]) + 4);
-      ctx.fillStyle = chalk;
-      ctx.textAlign = "right";
-      ctx.fillText("worst case", X(WORST[0]) - 9, Y(WORST[1]) - 8);
+      ctx.lineWidth = 4;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = token("--night", "#0b0c0d");
+      const label = (text: string, x: number, y: number, color: string, align: CanvasTextAlign) => {
+        ctx.textAlign = align;
+        ctx.strokeText(text, x, y);
+        ctx.fillStyle = color;
+        ctx.fillText(text, x, y);
+      };
+      /* above the marker, inside the set, clear of every edge from a 280px plate up */
+      label("nominal", X(NOMINAL[0]) - 7, Y(NOMINAL[1]) - 12, dust, "left");
+      /* centred above the corner dot, clear of the steep ratio bound */
+      label("worst case", X(WORST[0]), Y(WORST[1]) - 12, chalk, "center");
+      /* right of the box edge; pinned 6px inside the plate when narrow */
+      const rw = ctx.measureText("ratio bounds").width;
+      label("ratio bounds", Math.min(X(0.06) + 10, w - 6 - rw), Y(0.145) + 16, dust, "left");
       ctx.textAlign = "left";
-      ctx.fillStyle = dust;
-      ctx.fillText("ratio bounds", X(0.058) + 2, Y(0.145) + 16);
     },
     { animate: false },
   );

@@ -27,6 +27,8 @@
   --gutter: clamp(16px, 4vw, 56px);
   --col-gap: clamp(16px, 2vw, 28px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* every wall section, as the prototype's .section (style.css:103) */
+  --section-pad: clamp(56px, 8vw, 112px);
 
   /* layout */
   --container: 1360px;

@@ -18,42 +18,44 @@ export function Studies() {
   if (!groups.length) return null;
 
   return (
-    <section id="studies" className={`container ${styles.section}`} aria-labelledby="studies-title">
-      <div className={styles.head}>
-        <h2 id="studies-title" className={styles.title}>
-          Studies
-        </h2>
-        <p className={styles.intro}>{studiesIntro}</p>
+    <section id="studies" className={styles.section} aria-labelledby="studies-title">
+      <div className="container">
+        <div className={styles.head}>
+          <h2 id="studies-title" className={styles.title}>
+            Studies
+          </h2>
+          <p className={styles.intro}>{studiesIntro}</p>
+        </div>
+
+        {groups.map(({ group, label, studies }, gi) => (
+          <section key={group} className={styles.group} aria-labelledby={`sg-${group}`}>
+            <header className={styles.groupHead}>
+              <span className={styles.index}>{String(gi + 1).padStart(2, "0")}</span>
+              <h3 id={`sg-${group}`} className={styles.groupTitle}>
+                {label}
+              </h3>
+              <span className={styles.count}>
+                {studies.length} {studies.length === 1 ? "study" : "studies"}
+                {/* one card cannot scroll, so a lone study gets no swipe hint */}
+                {studies.length > 1 ? <span className={styles.swipe}> · swipe</span> : null}
+              </span>
+            </header>
+            <StudyDrawer label={`${label}, scrolls sideways`} className={styles.grid}>
+              {arrangeGroup(studies, wideSketch).map((card) => (
+                <StudyCard key={card.study.slug} {...card} />
+              ))}
+            </StudyDrawer>
+          </section>
+        ))}
+
+        {showPlanned ? (
+          <p className={`confirm ${styles.note}`}>
+            [DEV] Planned studies show only with NEXT_PUBLIC_SHOW_PLANNED=1 in local development. The plates
+            are live sketches of each problem, not results. On the live site a study appears only once it is
+            finished, with its code, its result and the link to the original work.
+          </p>
+        ) : null}
       </div>
-
-      {groups.map(({ group, label, studies }, gi) => (
-        <section key={group} className={styles.group} aria-labelledby={`sg-${group}`}>
-          <header className={styles.groupHead}>
-            <span className={styles.index}>{String(gi + 1).padStart(2, "0")}</span>
-            <h3 id={`sg-${group}`} className={styles.groupTitle}>
-              {label}
-            </h3>
-            <span className={styles.count}>
-              {studies.length} {studies.length === 1 ? "study" : "studies"}
-              {/* one card cannot scroll, so a lone study gets no swipe hint */}
-              {studies.length > 1 ? <span className={styles.swipe}> · swipe</span> : null}
-            </span>
-          </header>
-          <StudyDrawer label={`${label}, scrolls sideways`} className={styles.grid}>
-            {arrangeGroup(studies, wideSketch).map((card) => (
-              <StudyCard key={card.study.slug} {...card} />
-            ))}
-          </StudyDrawer>
-        </section>
-      ))}
-
-      {showPlanned ? (
-        <p className={`confirm ${styles.note}`}>
-          [DEV] Planned studies show only with NEXT_PUBLIC_SHOW_PLANNED=1 in local development. The plates
-          are live sketches of each problem, not results. On the live site a study appears only once it is
-          finished, with its code, its result and the link to the original work.
-        </p>
-      ) : null}
     </section>
   );
 }

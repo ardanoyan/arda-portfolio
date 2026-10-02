@@ -8,27 +8,31 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
 .mark {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
+}
+
+.mark svg {
+  flex: none;
 }
 
 .wordmark {
   font-family: var(--display);
   font-size: 1.0625rem;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2.2vw, 30px);
+  gap: clamp(14px, 2.4vw, 32px);
   flex-wrap: wrap;
 }
 
@@ -36,7 +40,7 @@
   text-decoration: none;
   font-size: 0.9375rem;
   color: var(--ink);
-  padding-block: 4px;
+  padding-block: 6px;
   border-bottom: 1px solid transparent;
 }
 

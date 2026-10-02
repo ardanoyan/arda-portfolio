@@ -1,7 +1,7 @@
 /* Studies (brief 7.3a), ported from the prototype's `.sgroup`, `.sgrid`, `.scard`, `.splate`. */
 
 .section {
-  padding-block: clamp(40px, 6vw, 80px);
+  padding-block: var(--section-pad);
   border-top: 1px solid var(--rule);
 }
 
@@ -158,6 +158,7 @@
 
 .chip::before {
   content: "";
+  box-sizing: content-box;
   width: 6px;
   height: 6px;
   border: 1px solid var(--dust);

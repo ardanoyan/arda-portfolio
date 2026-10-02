@@ -3,8 +3,17 @@
 import { useRef, useState } from "react";
 import styles from "./CopyEmail.module.css";
 
-/* Brief 7.2: copy to clipboard, fall back to selecting the text. */
-export function CopyEmail({ email }: { email: string }) {
+/* Brief 7.2: copy to clipboard, fall back to selecting the text. Contact
+   shows the address once, large, so there the button selects that instead. */
+export function CopyEmail({
+  email,
+  showAddress = true,
+  targetId,
+}: {
+  email: string;
+  showAddress?: boolean;
+  targetId?: string;
+}) {
   const [label, setLabel] = useState("Copy email");
   const emailRef = useRef<HTMLAnchorElement>(null);
 
@@ -14,7 +23,7 @@ export function CopyEmail({ email }: { email: string }) {
       setLabel("Copied");
       setTimeout(() => setLabel("Copy email"), 1800);
     } catch {
-      const node = emailRef.current;
+      const node = targetId ? document.getElementById(targetId) : emailRef.current;
       if (node) {
         const range = document.createRange();
         range.selectNodeContents(node);
@@ -29,9 +38,11 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <span className={styles.wrap}>
-      <a ref={emailRef} href={`mailto:${email}`} className={styles.email}>
-        {email}
-      </a>
+      {showAddress ? (
+        <a ref={emailRef} href={`mailto:${email}`} className={styles.email}>
+          {email}
+        </a>
+      ) : null}
       <button type="button" onClick={copy} className={styles.button}>
         {label}
       </button>

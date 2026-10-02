@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(48px, 7vw, 96px);
+  padding-block: var(--section-pad);
   border-top: 1px solid var(--rule);
 }
 
@@ -11,32 +11,38 @@
   color: var(--ink-2);
 }
 
+/* the prototype's 22px grid gap plus the paragraph's 1em margin, above and below */
 .email {
-  margin-top: 18px;
+  margin-block: calc(1em + 22px);
   font-family: var(--display);
   font-size: clamp(1.9rem, 5vw, 4.2rem);
-  line-height: 1.05;
-  word-break: break-word;
+  line-height: 1;
+  overflow-wrap: anywhere;
 }
 
+/* an underline per line box, so on a phone line 1's rule never crosses line 2 */
 .email a {
-  text-decoration: none;
-  border-bottom: 1px solid var(--rule);
+  text-decoration-line: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.12em;
 }
 
 .email a:hover {
-  border-bottom-color: var(--chalk);
+  color: inherit;
+  text-decoration-color: var(--chalk);
 }
 
 .row {
-  margin-top: 26px;
+  margin-top: 0;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px 28px;
   flex-wrap: wrap;
 }
 
 .availability {
-  margin-top: 20px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
   color: var(--ink-2);
 }

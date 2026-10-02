@@ -35,6 +35,12 @@ h3 {
 
 a {
   color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--chalk);
 }
 
 img,
@@ -71,6 +77,8 @@ button {
 /* Lattice point mark: a 6px square turned 45 degrees */
 .lattice {
   display: inline-block;
+  /* 6px plus the border (8px outside), as the prototype's ::before marks */
+  box-sizing: content-box;
   width: 6px;
   height: 6px;
   border: 1px solid currentColor;
@@ -101,6 +109,38 @@ button {
   background: var(--paper);
   border: 1px solid var(--rule);
   padding: 8px 14px;
+}
+
+/* Section head (prototype .section-head): title in columns 1 to 5, the intro
+   bottom-aligned in 7 to 12; stacked on phones. */
+.section-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+
+.section-head > h2 {
+  grid-column: 1 / span 5;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.02;
+}
+
+.section-head > p {
+  grid-column: 7 / span 6;
+  color: var(--ink-2);
+  max-width: 58ch;
+}
+
+@media (max-width: 760px) {
+  .section-head {
+    row-gap: 12px;
+  }
+  .section-head > h2,
+  .section-head > p {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Development only: copy that rests on a fact awaiting sign-off (lib/facts.ts). */
