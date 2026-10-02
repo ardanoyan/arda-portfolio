@@ -1,16 +1,22 @@
 import Link from "next/link";
-import { workIntro, workRows } from "@/content/site";
+import { workIntro, workIntroMore, workRows } from "@/content/site";
 import { Figure } from "@/components/figures/Figure";
+import { MathText } from "@/components/MathText";
 import { CONFIRM_MARK, gate } from "@/lib/facts";
 import styles from "./SelectedWork.module.css";
 
 export function SelectedWork() {
+  const more = gate(workIntroMore.facts);
   return (
     <section id="work" className={styles.section}>
       <div className="container">
         <div className="section-head">
           <h2>Selected work</h2>
-          <p>{workIntro}</p>
+          <p>
+            {workIntro}
+            {more !== "hide" ? <> {workIntroMore.text}</> : null}
+            {more === "mark" ? <span className="confirm"> {CONFIRM_MARK}</span> : null}
+          </p>
         </div>
 
         <div className={styles.rows}>
@@ -65,7 +71,7 @@ export function SelectedWork() {
                       <Figure kind={row.figure} />
                     </div>
                     <p className={styles.wellCaption}>
-                      {row.figureCaption}
+                      <MathText text={row.figureCaption} />
                       {fig === "mark" ? <span className="confirm"> {CONFIRM_MARK}</span> : null}
                     </p>
                   </div>

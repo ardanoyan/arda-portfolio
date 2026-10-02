@@ -47,6 +47,8 @@ export const metadata: Metadata = {
   description:
     "Industrial engineer. Optimization and decision science. Mixed-integer and robust programs, and the data pipelines that feed them.",
   robots: { index: true, follow: true },
+  openGraph: { type: "website", siteName: "Arda Noyan Karasoglu", locale: "en" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -56,6 +58,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: facts.name.value,
+    url: siteUrl,
     jobTitle: "Industrial engineer",
     email: `mailto:${facts.email.value}`,
     knowsAbout: [

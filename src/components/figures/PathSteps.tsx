@@ -10,20 +10,21 @@ const steps = [
   "Annual yield from PVGIS 5.3",
 ];
 
-export function PathSteps() {
+/* `large` on the case page, where the well is twice as wide */
+export function PathSteps({ large = false }: { large?: boolean }) {
   return (
     <ol
       style={{
         listStyle: "none",
         margin: 0,
-        padding: "22px",
+        padding: large ? "32px" : "22px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        gap: "10px",
+        gap: large ? "14px" : "10px",
         height: "100%",
         fontFamily: "var(--mono)",
-        fontSize: "0.75rem",
+        fontSize: large ? "0.875rem" : "0.75rem",
         letterSpacing: "0.02em",
         color: "var(--stone)",
       }}

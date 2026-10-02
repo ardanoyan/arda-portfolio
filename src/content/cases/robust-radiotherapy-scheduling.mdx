@@ -1,0 +1,112 @@
+{/*
+  Robust radiotherapy scheduling. Copy ported from the prototype; every
+  formula is from Arda's IE 490 final report (May 2026), equations 1 to 3,
+  10, 11, 14, 15, 17 and 19. Numbers awaiting sign-off sit inside <G>.
+*/}
+
+<Section title="Problem">
+
+Temporally feathered radiation therapy (TFRT) rotates organ-sparing subplans across <G f="tfrtInstance">35</G> daily fractions, so each organ at risk gets time to recover. The schedule depends on the linear-quadratic parameters $\alpha$ and $\beta$. They come from population studies and vary between patients, so a plan tuned to nominal values can be wrong for the person being treated.
+
+</Section>
+
+<Section title="Method">
+
+Subplan $p$ gives reduced dose to organ $p$ and makes up for it with higher dose elsewhere. A binary $y_{tp}$ is 1 when subplan $p$ is delivered on fraction $t$. Each fraction uses exactly one subplan, which fixes the dose to organ $m$ and its linear-quadratic damage:
+
+$$
+\begin{gathered}
+\sum_{p} y_{tp} = 1, \qquad d^m_t = d_T \sum_{p} s_{mp}\, y_{tp}, \\
+\Lambda^m_t = \alpha_m d^m_t + \beta_m \left( d^m_t \right)^2 .
+\end{gathered}
+$$
+
+With one subplan per fraction the quadratic dose term linearizes exactly: $y_{tp}^2 = y_{tp}$ and $y_{tp}\, y_{tp'} = 0$ for $p \neq p'$, so $(d^m_t)^2 = d_T^2 \sum_p s_{mp}^2\, y_{tp}$. Over the whole course the damage to organ $m$ is $\alpha_m A_m(y) + \beta_m B_m(y)$, with
+
+$$
+\begin{gathered}
+A_m(y) = d_T \sum_{t,p} s_{mp}\, y_{tp}, \\
+B_m(y) = d_T^2 \sum_{t,p} s_{mp}^2\, y_{tp} .
+\end{gathered}
+$$
+
+Healthy tissue recovers between fractions. Asking each organ to end treatment above a recovery floor turns out to be exactly a cap on its cumulative damage, with a closed-form budget:
+
+$$
+\begin{gathered}
+\sum_{t} \Lambda^m_t \le \tilde{\Theta}^m, \\
+\tilde{\Theta}^m = n\, \mu^m + \ln\!\left[ \frac{\kappa^m \left( 1 - \xi^m \right)}{\xi^m \left( 1 - \kappa^m \right)} \right] .
+\end{gathered}
+$$
+
+Each organ's $(\alpha, \beta)$ is an uncertain point in a polyhedral set: a box cut by $\alpha / \beta$ ratio bounds.
+
+$$
+\begin{aligned}
+\mathcal{U}^m = \{ (\alpha, \beta) :\ & \alpha^m_L \le \alpha \le \alpha^m_U, \\
+& \beta^m_L \le \beta \le \beta^m_U, \\
+& r^m_L \le \alpha / \beta \le r^m_U \}
+\end{aligned}
+$$
+
+The model minimizes worst-case cell kill, and the cap has to hold for every point in the set:
+
+$$
+\max_{(\alpha, \beta) \in \mathcal{U}^m} \big( \alpha A_m(y) + \beta B_m(y) \big) \le \tilde{\Theta}^m .
+$$
+
+The inner maximum is a linear program over a polygon, so it sits at a corner. LP duality turns the robust counterpart into a single MILP of polynomial size. A second model puts a Bertsimas-Sim budget on the deviations, $\alpha_m = \bar{\alpha}_m + \tilde{\alpha}_m z^\alpha_m$ and $\beta_m = \bar{\beta}_m + \tilde{\beta}_m z^\beta_m$, and moves the plan from nominal ($\Gamma = 0$) to fully robust ($\Gamma = 2$):
+
+$$
+\begin{aligned}
+\mathcal{U}^\Gamma_m = \{ (z^\alpha, z^\beta) \in [-1, 1]^2 :\ & |z^\alpha| + |z^\beta| \le \Gamma \} .
+\end{aligned}
+$$
+
+Built in Pyomo, solved with Gurobi.
+
+</Section>
+
+<Section title="Result">
+
+<G f={["tfrtInstance", "tfrtPriceOfRobustness"]} block>
+
+On a five-organ, five-subplan, 35-fraction head-and-neck instance the price of robustness was 14.6%.
+
+</G>
+
+Strong duality was checked against direct vertex enumeration.
+
+<G f="tfrtAdaptiveGain" block>
+
+A two-stage adaptive variant recovered 3.2% from one mid-course re-imaging.
+
+</G>
+
+</Section>
+
+<Section title="My part" anyOf={["tfrtMyPart", "zibWork"]}>
+
+<FactP k="tfrtMyPart" />
+
+<G f="zibWork" block>
+
+At ZIB I reformulated the model as a min-max robust program for Boscia.jl, a branch-and-bound solver built on Frank-Wolfe methods. I smoothed the max terms with log-sum-exp, proved that the min-sum objective is schedule-invariant to remove a class of symmetric solutions, and traced the solver's main runtime cost to repeated linear-minimization oracle calls.
+
+</G>
+
+</Section>
+
+<Section title="What I would do next">
+
+Put the recovery rate $\mu^m$ into the uncertainty set: the model treats it as known, though it is uncertain too. Calibrate the intervals from individual patient data rather than population studies. Push the two-stage variant to a fully time-adaptive policy with Benders decomposition or column generation.
+
+</Section>
+
+<Section title="Credits">
+
+Advisor at Bilkent: Asst. Prof. Ayşenur Karagöz. At ZIB: the Interactive Optimization and Learning Lab.
+
+The deterministic TFRT model and the head-and-neck instance are from López Alfonso et al., *Temporally feathered intensity-modulated radiation therapy: a planning technique to reduce normal tissue toxicity* (Medical Physics, 2018). The recovery dynamics follow Hanin and Zaider (Physics in Medicine and Biology, 2013), and the budget of uncertainty follows Bertsimas and Sim, *The price of robustness* (Operations Research, 2004).
+
+</Section>

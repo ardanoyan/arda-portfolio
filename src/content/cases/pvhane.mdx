@@ -1,0 +1,38 @@
+{/*
+  PVhane. Copy ported from the prototype's "How it works" and "Status", with
+  the status in the latest CV's wording (Oct 2026).
+*/}
+
+<Section title="Problem">
+
+A solar dealer has to get from a customer's address to a roof layout, a kWp total and an annual yield estimate.
+
+<Todo>[WHY] what dealers use today, and what is slow about it, in Arda's words</Todo>
+
+</Section>
+
+<Section title="Method">
+
+Search an address on satellite imagery and draw the roofs. The layout engine, written in TypeScript, packs modules into arbitrary roof polygons around setbacks and obstacles, models pitched and flat-rack mounting with row pitch from the limit-angle rule, and searches grid offsets for the best fit. PVGIS 5.3 gives the annual yield.
+
+</Section>
+
+<Section title="Result">
+
+A working prototype. It grew out of my internship at Kıvanç Energy, and a dealer pilot proposal has been prepared for the company (October 2026).
+
+</Section>
+
+<Section title="My part">
+
+I built the browser tool and developed its TypeScript layout engine.
+
+</Section>
+
+<Section title="What I would do next" todo="[WHAT NEXT] two or three lines from Arda" />
+
+<Section title="Credits">
+
+Annual yield from PVGIS 5.3, the European Commission's photovoltaic geographical information system. Maps with MapLibre GL, roof drawing with Terra Draw.
+
+</Section>

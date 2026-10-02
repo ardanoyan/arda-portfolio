@@ -1,0 +1,32 @@
+{/* The colophon (brief 5): fonts, stack, how the pieces work. No designer
+    attributions that are not verified. The last-updated line is added by the page. */}
+
+<Section title="Type">
+
+Names and titles are set in Marcellus, reading text in Instrument Sans, and dates, data and labels in IBM Plex Mono. STIX Two Text italic sets the <span className="math">α</span> and <span className="math">β</span> in figures and captions. All four come from Google Fonts and are served from this site. The mathematics on the case pages is typeset with KaTeX when the site is built.
+
+</Section>
+
+<Section title="Stack">
+
+Next.js and React, written in TypeScript and styled with CSS Modules. Case pages are written in MDX. The Integer Hull room draws with three.js; the other pieces are plain canvas and SVG. Every page is built ahead of time. Tested with Vitest and Playwright.
+
+</Section>
+
+<Section title="The pieces">
+
+[Integer Hull](/pieces/integer-hull) is a cutting-plane method you can turn in your hand. Each cut is a facet of the integer hull that removes a fractional corner and never an integer point, until every corner of the stone is a lattice point. The cuts are computed in exact integer arithmetic, so the finished stone's corners land exactly on the lattice. The marble is a solid noise texture in object space, so the veins run on across every new face; the noise is the 3D simplex noise of Ian McEwan and Ashima Arts, under the MIT licence.
+
+[Zigzag](/#piece-zigzag) runs the Frank-Wolfe method on a heptagon toward the point under your pointer, with plain steps or with away steps.
+
+[Roof Packing](/#piece-roof-packing) searches 256 grid offsets for the layout that fits the most modules around a setback and a chimney. It illustrates the idea behind PVhane; it is not the production engine.
+
+Everything is computed in your browser. With reduced motion turned on, nothing moves by itself, and the room opens on the finished hull.
+
+</Section>
+
+<Section title="Facts">
+
+Every result quoted on this site is kept in one register with its source. One that still waits for confirmation stays off the site.
+
+</Section>

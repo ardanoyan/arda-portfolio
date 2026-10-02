@@ -80,27 +80,40 @@ export const facts = {
       "Reformulated a TFRT planning model as a min-max robust program, implemented in Julia on Boscia.jl and FrankWolfe.jl; log-sum-exp smoothing of the max terms; proof of schedule-invariance of the min-sum objective (removes a symmetry class); traced the main runtime cost to repeated linear-minimization oracle calls",
     source: "CV 2026",
     status: "confirm",
-    audit: ["log-sum-exp", "schedule-invariance", "symmetry class", "oracle call"],
+    audit: ["log-sum-exp", "schedule-invariance", "symmetry class", "oracle call", "min-max robust program"],
     note: "How much of the unpublished ZIB work may be described in public.",
   },
 
+  /* The three TFRT numbers match Arda's IE 490 final report (May 2026):
+     instance in 7.1, PoR 14.59% in 7.2 and Table 5, two-stage 3.17%
+     (43.89 against 45.32) in 7.8. They wait only for his sign-off. */
   tfrtInstance: {
     value: "five organs at risk, five subplans, 35 fractions, head-and-neck",
-    source: "old site /research",
+    source: "old site /research; IE 490 final report, section 7.1",
     status: "confirm",
-    audit: ["35-fraction", "five-organ", "35 fractions", "five organs"],
+    audit: ["35-fraction", "five-organ", "35 fractions", "five organs", "35 daily"],
   },
   tfrtPriceOfRobustness: {
     value: "14.6%",
-    source: "old site /research",
+    source: "old site /research; IE 490 final report, 7.2 (14.59%)",
     status: "confirm",
     audit: ["14.6"],
   },
   tfrtAdaptiveGain: {
     value: "3.2% from one mid-course re-imaging",
-    source: "old site /research",
+    source: "old site /research; IE 490 final report, 7.8 (3.17%)",
     status: "confirm",
     audit: ["3.2%", "re-imaging"],
+  },
+  /* Drafted from the report's title page (sole author, advisor named) and
+     its contribution list; the wording is Arda's to approve. */
+  tfrtMyPart: {
+    value:
+      "IE 490 was my individual research project: I built the robust formulation, implemented it in Pyomo, ran the experiments with Gurobi and wrote the report.",
+    source: "IE 490 final report (title page, contributions), drafted",
+    status: "confirm",
+    audit: ["individual research project"],
+    note: "Drafted from the report; needs Arda's wording and sign-off.",
   },
   tfrtAdvisor: {
     value: "Asst. Prof. Ayşenur Karagöz (Bilkent)",
@@ -108,9 +121,13 @@ export const facts = {
     status: "confirmed",
   },
 
+  /* The brief cites the HYFGT poster, but the poster does not print 11,714:
+     it shows 19,963 customers scored in the April 2026 batch test ("19K+
+     Kayıt"). The number comes from the approved prototype copy; Arda should
+     check the modelling-set size before confirming. */
   hayatRecords: {
     value: "11,714 masked customer records",
-    source: "HYFGT poster",
+    source: "approved prototype copy (design/src/body.html); not on the HYFGT poster",
     status: "confirm",
     audit: ["11,714", "11714"],
   },
@@ -121,9 +138,11 @@ export const facts = {
     status: "confirm",
     audit: ["171%", "171.2", "33.6", "34%"],
   },
+  /* The HYFGT poster prints R² 0.64 (0.08 to 0.64); both CVs say about
+     0.50 on log-income. Kept at the CV figure; raised with Arda. */
   hayatR2: {
     value: "R² about 0.50 on log-income (LightGBM)",
-    source: "CV 2026",
+    source: "CV 2026; ArdaNoyan_CV_2026",
     status: "confirmed",
   },
   hayatTeam: {
@@ -135,7 +154,13 @@ export const facts = {
     value: "[YOUR PART]",
     source: "Arda",
     status: "confirm",
-    audit: ["[YOUR PART]"],
+    /* plus the CV page's Hayat bullets, which wait on this fact */
+    audit: [
+      "[YOUR PART]",
+      "end-to-end income prediction pipeline",
+      "Engineered features from EDA",
+      "built an income prediction pipeline",
+    ],
     note: "Missing. Two lines on what Arda personally did, mandatory per 6.2.",
   },
 
@@ -158,8 +183,9 @@ export const facts = {
 
   pvhane: {
     value:
-      "browser tool, address search, roof drawing, TypeScript layout engine (setbacks, obstacles, pitched and flat-rack mounting, limit-angle row pitch, grid-offset search), live kWp, PVGIS 5.3 yield; dealer pilot proposed to Kıvanç Energy",
-    source: "CV 2026",
+      "browser tool, address search, roof drawing, TypeScript layout engine (setbacks, obstacles, pitched and flat-rack mounting, limit-angle row pitch, grid-offset search), live kWp, PVGIS 5.3 yield; dealer pilot proposal prepared for Kıvanç Energy, Oct 2026",
+    /* the latest CV says "proposal prepared", where CV 2026 said "proposed" */
+    source: "ArdaNoyan_CV_2026",
     status: "confirmed",
   },
   kivanc: {
@@ -179,17 +205,12 @@ export const facts = {
     source: "CV 2026",
     status: "confirmed",
   },
-  /*
-    Conflict: the brief and the prototype both say German B1, but the CV PDF
-    on file and the CV 2026 screenshot both say A2. Held back from production
-    until Arda resolves it.
-  */
+  /* Was held back while the CVs on file said A2; Arda's latest CV, sent in
+     chat on 1 Oct 2026, says B1 as the brief does. */
   languages: {
     value: "Turkish native; English C1 (IELTS 7.0); German B1, improving",
-    source: "brief and prototype",
-    status: "confirm",
-    audit: ["German at B1", "German B1", "B1"],
-    note: "Brief and prototype say B1; both CVs on file say A2. Needs Arda.",
+    source: "ArdaNoyan_CV_2026 (Arda, chat 1 Oct 2026)",
+    status: "confirmed",
   },
 } satisfies Record<string, Fact>;
 

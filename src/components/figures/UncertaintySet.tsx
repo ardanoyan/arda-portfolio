@@ -150,7 +150,7 @@ export function UncertaintySet() {
       ref={ref}
       style={{ width: "100%", height: "100%", display: "block" }}
       role="img"
-      aria-label="Schematic uncertainty set for one organ: a box in beta and alpha, cut by the ratio bounds alpha equals 2.5 beta and alpha equals 5 beta. The nominal point lies inside the set. The worst case sits at the upper corner, where both parameters are largest."
+      aria-label="Schematic uncertainty set for one organ: a box in beta and alpha, cut by two ratio bounds through the origin, a lower and an upper limit on alpha over beta. The nominal point lies inside the set. The worst case sits at the upper corner, where both parameters are largest."
     />
   );
 }

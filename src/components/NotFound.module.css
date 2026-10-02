@@ -1,0 +1,58 @@
+/* 404, "Infeasible" (brief 7.9): text left, the drawing right; stacked on phones. */
+
+.page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 40px;
+  align-items: center;
+  min-height: calc(100svh - 64px - 160px);
+  padding-block: var(--section-pad);
+}
+
+.text {
+  grid-column: 1 / span 6;
+}
+
+.title {
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 1;
+}
+
+.lead {
+  max-width: 40ch;
+  margin-top: 20px;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.home {
+  display: inline-block;
+  margin-top: 24px;
+  padding-block: 5px;
+  text-decoration-color: var(--chalk);
+  text-underline-offset: 4px;
+}
+
+.home span {
+  color: var(--chalk);
+}
+
+.figure {
+  grid-column: 8 / span 5;
+}
+
+.figure svg {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .text,
+  .figure {
+    grid-column: 1 / -1;
+  }
+  .figure {
+    max-width: 340px;
+  }
+}

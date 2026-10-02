@@ -24,6 +24,10 @@ export function hasFact(key: FactKey): boolean {
 
 export const CONFIRM_MARK = "[CONFIRM]";
 
+/** Labelled placeholders such as "[YOUR PART]" and drafts show only in
+    development; a production build leaves them out (brief 1.1). */
+export const showPlaceholders = isDev;
+
 export type Gate = "show" | "mark" | "hide";
 
 /**

@@ -1,0 +1,52 @@
+{/*
+  Income prediction for a digital bank. Copy ported from the prototype.
+  Confidential (brief 1.2): method and results only, never data, screenshots
+  of data or row-level examples. The HYFGT material holds no written
+  formulas, so this page has none (brief 6.2).
+*/}
+
+<Section title="Problem">
+
+The bank estimated applicants' income with a fixed multiplier. Errors were large, and credit limits followed them.
+
+</Section>
+
+<Section title="Method">
+
+A pipeline in R and tidymodels on <G f="hayatRecords">11,714</G> masked customer records, enriched with credit bureau (KKB) history and province-level data. Features came from exploratory analysis, such as a quadratic age term and an education-by-age interaction. LASSO, Elastic Net, Random Forest, XGBoost and LightGBM were compared under cross-validation.
+
+</Section>
+
+<Section title="Result">
+
+LightGBM performed best, with R² of about 0.50 on log-income.
+
+<G f="hayatMape" block>
+
+Its test MAPE was 33.6%, against 171.2% for the old rule.
+
+</G>
+
+Delivered as auditable Quarto reports and an R Shiny decision-support tool.
+
+</Section>
+
+<Section title="Data">
+
+Customer data stays with the bank. The method can be shown on synthetic data.
+
+</Section>
+
+<Section title="My part" anyOf="hayatMyPart">
+
+<FactP k="hayatMyPart" />
+
+</Section>
+
+<Section title="What I would do next" todo="[WHAT NEXT] two or three lines from Arda" />
+
+<Section title="Credits">
+
+Team of six. Academic advisor: Prof. Savaş Dayanık. Senior design project with Hayat Finans, Bilkent University.
+
+</Section>

@@ -7,7 +7,7 @@ import styles from "./SiteHeader.module.css";
 export function SiteHeader() {
   const items = nav.filter((item) => item.href !== "/#studies" || hasVisibleStudies());
   return (
-    <header className={styles.header}>
+    <header className={`no-print ${styles.header}`}>
       <div className={`container ${styles.inner}`}>
         <Link href="/" className={styles.mark} aria-label="Home">
           <PolytopeMark />

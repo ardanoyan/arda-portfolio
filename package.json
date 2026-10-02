@@ -11,16 +11,25 @@
     "e2e": "playwright test",
     "audit:publish": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/publish-audit.mjs",
     "dev:planned": "NEXT_PUBLIC_SHOW_PLANNED=1 next dev",
-    "e2e:planned": "E2E_PLANNED=1 playwright test"
+    "e2e:planned": "E2E_PLANNED=1 playwright test",
+    "cv:pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/cv-pdf.mjs"
   },
   "dependencies": {
+    "@mdx-js/loader": "3.1.1",
+    "@mdx-js/react": "3.1.1",
+    "@next/mdx": "16.3.8",
+    "katex": "0.16.47",
     "next": "16.3.8",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "rehype-katex": "7.0.1",
+    "remark-math": "6.0.0",
     "three": "0.186.1"
   },
   "devDependencies": {
+    "@fontsource/marcellus": "5.3.0",
     "@playwright/test": "1.63.0",
+    "@types/mdx": "2.0.14",
     "@types/node": "^22.20.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",

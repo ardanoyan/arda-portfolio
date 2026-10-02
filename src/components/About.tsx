@@ -1,20 +1,28 @@
 import { CopyEmail } from "@/components/CopyEmail";
 import { about } from "@/content/site";
 import { facts } from "@/content/facts";
-import { fact, hasFact } from "@/lib/facts";
+import { CONFIRM_MARK, fact, gate, hasFact, showPlaceholders } from "@/lib/facts";
 import styles from "./About.module.css";
 
 export function About() {
+  const beforeGate = gate(about.before.facts);
   return (
     <section className={`container ${styles.section}`} aria-labelledby="name">
       <div className={styles.grid}>
         <figure className={styles.portraitWrap}>
-          <div className={styles.portrait} role="img" aria-label="Portrait placeholder">
-            <span className={styles.portraitNote}>
-              [YOUR PORTRAIT] 4:5, natural light, plain wall, looking slightly
-              off camera
-            </span>
-          </div>
+          {/* Until Arda's photo arrives (brief 14.1): an empty frame, with the
+              art direction shown in development only. The publish audit
+              reads data-portrait and blocks production while it is missing. */}
+          {showPlaceholders ? (
+            <div className={styles.portrait} role="img" aria-label="Portrait placeholder" data-portrait="missing">
+              <span className={styles.portraitNote}>
+                [YOUR PORTRAIT] 4:5, natural light, plain wall, looking slightly
+                off camera
+              </span>
+            </div>
+          ) : (
+            <div className={styles.portrait} aria-hidden="true" data-portrait="missing" />
+          )}
           <figcaption className={styles.caption}>
             {about.portraitCaption}
           </figcaption>
@@ -39,7 +47,11 @@ export function About() {
           </div>
 
           <p className={styles.intro}>{about.intro}</p>
-          <p className={styles.body}>{about.second}</p>
+          <p className={styles.body}>
+            {about.second}{" "}
+            {beforeGate === "hide" ? about.before.fallback : about.before.text}
+            {beforeGate === "mark" ? <span className="confirm"> {CONFIRM_MARK}</span> : null}
+          </p>
 
           <p>
             <a href="#contact" className={styles.openTo}>

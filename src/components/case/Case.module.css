@@ -1,0 +1,316 @@
+/* Case page (brief 6.2): back link, title and summary, a mono meta grid, the
+   key figure larger than on the home row, then the sections with their
+   heading on the left, as the prototype's case rows. */
+
+.case {
+  padding-top: clamp(24px, 3vw, 40px);
+  padding-bottom: var(--section-pad);
+}
+
+.back {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.back a {
+  display: inline-block;
+  padding-block: 6px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.back a:hover {
+  color: var(--chalk);
+}
+
+/* ---------- head ---------- */
+
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  margin-top: clamp(20px, 3.5vw, 44px);
+}
+
+.title {
+  grid-column: 1 / span 9;
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 1.02;
+}
+
+.summary {
+  grid-column: 1 / span 7;
+  margin-top: 18px;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+/* ---------- meta grid ---------- */
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px var(--col-gap);
+  margin-top: clamp(32px, 4vw, 52px);
+  padding-block: 20px;
+  border-block: 1px solid var(--rule);
+}
+
+.meta dt {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.meta dd {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.research {
+  color: var(--chalk);
+}
+
+.stackItem {
+  grid-column: 1 / -1;
+}
+
+/* ---------- key figure ---------- */
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px var(--col-gap);
+  align-items: start;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.figure {
+  grid-column: 1 / span 8;
+}
+
+.figure:has(.fit) {
+  grid-column: 1 / span 6;
+}
+
+.well {
+  display: grid;
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  background: var(--night);
+  border: 1px solid var(--night-rule);
+  border-radius: 2px;
+}
+
+/* the SVG charts scale their lettering with their width: cap it so the
+   labels stay near the reading size instead of doubling */
+.well > svg {
+  justify-self: center;
+  max-width: 520px;
+}
+
+/* a list, not a chart: the well hugs it */
+.fit {
+  aspect-ratio: auto;
+}
+
+.caption {
+  margin-top: 12px;
+  max-width: 70ch;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.stat {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.figure:has(.fit) + .stat {
+  grid-column: 8 / span 5;
+}
+
+.bigFigure {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 3.6vw, 3rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.statLabel {
+  max-width: 30ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* ---------- sections ---------- */
+
+.body {
+  margin-top: clamp(48px, 6vw, 88px);
+}
+
+.section {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px var(--col-gap);
+  padding-block: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--rule);
+}
+
+.sectionTitle {
+  grid-column: 1 / span 3;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.sectionBody {
+  grid-column: 4 / span 7;
+  display: grid;
+  gap: 1em;
+  align-content: start;
+  min-width: 0;
+  max-width: 68ch;
+}
+
+.gated {
+  display: grid;
+  gap: 0.25em;
+}
+
+/* display maths scrolls inside its own line on narrow screens, never the page */
+.sectionBody :global(.katex-display) {
+  margin: 0.25em 0;
+  padding-block: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.sectionBody :global(.katex) {
+  font-size: 1.12em;
+}
+
+.links {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  position: relative;
+  padding-left: 20px;
+}
+
+/* lattice point mark */
+.links li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.62em;
+  box-sizing: content-box;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--ink-2);
+  transform: rotate(45deg);
+}
+
+/* ---------- previous and next ---------- */
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px var(--col-gap);
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.prev,
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block: 4px;
+  text-decoration: none;
+}
+
+.next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.pagerLabel {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+.pagerTitle {
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.prev:hover .pagerTitle,
+.next:hover .pagerTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- 1040px ---------- */
+
+@media (max-width: 1040px) {
+  .title {
+    grid-column: 1 / -1;
+  }
+  .summary {
+    grid-column: 1 / span 10;
+  }
+  .sectionBody {
+    grid-column: 4 / -1;
+  }
+}
+
+/* ---------- 760px: one column ---------- */
+
+@media (max-width: 760px) {
+  .summary,
+  .figure,
+  .figure:has(.fit),
+  .stat,
+  .figure:has(.fit) + .stat,
+  .sectionTitle,
+  .sectionBody {
+    grid-column: 1 / -1;
+  }
+  .meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* the number reads first, then the figure that shows it */
+  .stat {
+    grid-row: 1;
+  }
+  .sectionTitle {
+    font-size: 1.375rem;
+  }
+  .sectionBody :global(.katex-display > .katex) {
+    font-size: 1em;
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+}

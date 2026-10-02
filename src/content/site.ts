@@ -20,23 +20,33 @@ export const about = {
   intro:
     "I build optimization models for decisions with hard constraints and uncertain inputs: mixed-integer and robust programs, and the data pipelines that feed them.",
   second:
-    "In 2026 I was a guest researcher at the Zuse Institute Berlin, in the Interactive Optimization and Learning Lab, working with Frank-Wolfe methods and the Boscia.jl solver. Before that I built an income prediction pipeline for a digital bank and moved branch reporting at DenizBank onto SQL.",
+    "In 2026 I was a guest researcher at the Zuse Institute Berlin, in the Interactive Optimization and Learning Lab, working with Frank-Wolfe methods and the Boscia.jl solver.",
+  /* "I built" would credit the whole team-of-six Hayat Finans project to Arda
+     (brief 1.2), so that clause waits on hayatMyPart, like the CV bullets. */
+  before: {
+    text: "Before that I built an income prediction pipeline for a digital bank and moved branch reporting at DenizBank onto SQL.",
+    facts: ["hayatMyPart"] as const satisfies readonly FactKey[],
+    fallback: "Before that I moved branch reporting at DenizBank onto SQL.",
+  },
   openTo:
     "Open to data science, decision science and operations research roles in Berlin",
   portraitCaption: "Arda Noyan Karasoglu. Berlin, 2026.",
   moreAboutMeLabel: "More about me",
   moreAboutMe:
     "I studied industrial engineering at Bilkent University in Ankara: an ABET-accredited programme taught in English, heavy on optimization modelling, stochastic models, statistics and simulation. I graduated in June 2026. I grew up in Adana.",
-  /* Language sentence is gated on the languages fact (B1 vs A2 conflict). */
+  /* Language sentence, from the languages fact (German B1, latest CV). */
   languagesSentence:
     "I speak Turkish natively, English at C1 (IELTS 7.0) and German at B1, and my German is improving steadily.",
 } as const;
 
 /* Section intros, verbatim from the prototype's section heads. The work intro's
-   second sentence ("Each one names the problem, the method, the result and my
-   part in it.") returns with the case pages in phase 4, once every case has
-   its "My part" (hayatMyPart is still a placeholder). */
+   second sentence promises "my part" on every case page, so it shows only once
+   every "My part" is signed off (gated on the facts it rests on). */
 export const workIntro = "Four projects, from research models to production reporting.";
+export const workIntroMore = {
+  text: "Each one names the problem, the method, the result and my part in it.",
+  facts: ["tfrtMyPart", "hayatMyPart"] as const satisfies readonly FactKey[],
+};
 export const timelineIntro = "Research, industry, projects and education, newest first. Filter by kind.";
 
 export type WorkRow = {
@@ -127,6 +137,71 @@ export const workRows: WorkRow[] = [
     crossLink: { text: "See the packing search in Pieces", href: "/#piece-roof-packing" },
   },
 ];
+
+/*
+  Case pages (brief 6.2). Title, summary, year, kind, stack, key figure and
+  caption come from the work row above; the sections are MDX in
+  content/cases/. "myPart" names the fact it quotes when that fact still
+  needs Arda's sign-off. Links marked "todo" show only in development.
+*/
+export type CaseLink = { text: string; href: string; note: string };
+
+export type CaseMeta = {
+  where: string;
+  team?: string;
+  /* team credit for the share image, where the work was not Arda's alone */
+  credit?: string;
+  myPart: { text: string; facts?: readonly FactKey[] };
+  links: CaseLink[];
+  todo?: string;
+};
+
+export const caseMeta: Record<string, CaseMeta> = {
+  "robust-radiotherapy-scheduling": {
+    where: "Bilkent University, Ankara. Then the Zuse Institute Berlin.",
+    team: "Advisor: Asst. Prof. Ayşenur Karagöz (Bilkent)",
+    myPart: { text: "Formulation, code, experiments and report", facts: ["tfrtMyPart"] },
+    links: [
+      {
+        text: "Integer Hull",
+        href: "/pieces/integer-hull",
+        note: "the cutting-plane method inside MILP solvers, as a piece you can turn",
+      },
+      {
+        text: "Zigzag",
+        href: "/#piece-zigzag",
+        note: "Frank-Wolfe, the method family behind Boscia.jl, with and without away steps",
+      },
+    ],
+    todo: "[LINK] code and the IE 490 report PDF, once Arda publishes them",
+  },
+  "income-prediction-digital-bank": {
+    where: "Hayat Finans with Bilkent University, Ankara",
+    team: "Team of six. Academic advisor: Prof. Savaş Dayanık",
+    credit: "Team of six",
+    myPart: { text: "[YOUR PART]", facts: ["hayatMyPart"] },
+    links: [],
+    todo: "[LINK] cleaned repository on synthetic data (brief 14.6)",
+  },
+  "branch-reporting-sql": {
+    where: "DenizBank, Istanbul",
+    team: "Branch Financial Performance and Reporting",
+    myPart: { text: "SQL, report automation and Power BI views" },
+    links: [],
+  },
+  pvhane: {
+    where: "Independent. Working prototype.",
+    myPart: { text: "The browser tool and its TypeScript layout engine" },
+    links: [
+      {
+        text: "Roof Packing",
+        href: "/#piece-roof-packing",
+        note: "the grid-offset search as a small illustration, not the production engine",
+      },
+    ],
+    todo: "[LINK] demo or repository, if Arda makes one public",
+  },
+};
 
 export type TimelineRow = {
   date: string;

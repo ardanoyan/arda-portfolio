@@ -5,7 +5,7 @@ import { UncertaintySet } from "./UncertaintySet";
 import { PathSteps } from "./PathSteps";
 
 /* Dispatches a work row to its figure (brief 7.3). */
-export function Figure({ kind }: { kind: WorkRow["figure"] }) {
+export function Figure({ kind, large = false }: { kind: WorkRow["figure"]; large?: boolean }) {
   switch (kind) {
     case "bars":
       return <Bars />;
@@ -14,7 +14,7 @@ export function Figure({ kind }: { kind: WorkRow["figure"] }) {
     case "uncertainty":
       return <UncertaintySet />;
     case "path":
-      return <PathSteps />;
+      return <PathSteps large={large} />;
     default:
       return null;
   }

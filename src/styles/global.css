@@ -143,6 +143,12 @@ button {
   }
 }
 
+/* Greek variables in running copy (components/MathText.tsx) */
+.math {
+  font-family: var(--math);
+  font-style: italic;
+}
+
 /* Development only: copy that rests on a fact awaiting sign-off (lib/facts.ts). */
 .confirm {
   font-family: var(--mono);
@@ -201,5 +207,28 @@ button {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Print (brief 7.8): A4, black on white, no site chrome. The CV page sets
+   its own type sizes; every other page prints with these defaults. */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .no-print,
+  .skip {
+    display: none !important;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
