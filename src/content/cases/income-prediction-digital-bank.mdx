@@ -1,8 +1,9 @@
 {/*
-  Income prediction for a digital bank. Copy ported from the prototype.
-  Confidential (brief 1.2): method and results only, never data, screenshots
-  of data or row-level examples. The HYFGT material holds no written
-  formulas, so this page has none (brief 6.2).
+  Income prediction for a digital bank. Copy ported from the prototype; the
+  formulation, the choice of the primary model and the next steps are from
+  the team's HYFGT booklet report (sections 1.4, 1.5 and 1.8), as brief 6.2
+  allows. Confidential (brief 1.2): method and results only, never data,
+  coefficients, screenshots of data or row-level examples.
 */}
 
 <Section title="Problem">
@@ -15,6 +16,17 @@ The bank estimated applicants' income with a fixed multiplier. Errors were large
 
 A pipeline in R and tidymodels on <G f="hayatRecords">11,714</G> masked customer records, enriched with credit bureau (KKB) history and province-level data. Features came from exploratory analysis, such as a quadratic age term and an education-by-age interaction. LASSO, Elastic Net, Random Forest, XGBoost and LightGBM were compared under cross-validation.
 
+Income is heavily right-skewed, so the target is log-income, $Y_i = \ln(\text{Income}_i)$. In the explainable track, LASSO selects the predictors and a reduced OLS model re-estimates them:
+
+$$
+\begin{aligned}
+Y_{\text{log-income}} = \beta_0 &+ \beta_1 X_{\text{pay}} + \beta_2 X_{\text{log-rent}} + \beta_3\, \text{Age}^2 \\
+&+ \beta_4 \left( \text{Age} \times \text{Edu} \right) + \sum_j \beta_j Z_{ij} + \varepsilon
+\end{aligned}
+$$
+
+Here $X_{\text{pay}}$ is the log of payment capacity, $X_{\text{log-rent}}$ the provincial rent level as a proxy for regional earning capacity, and $Z_{ij}$ the remaining credit-behaviour and categorical indicators. Predictions go back to Turkish lira with a smearing correction.
+
 </Section>
 
 <Section title="Result">
@@ -23,11 +35,11 @@ LightGBM performed best, with R² of about 0.50 on log-income.
 
 <G f="hayatMape" block>
 
-Its test MAPE was 33.6%, against 171.2% for the old rule.
+LightGBM's test MAPE was 33.6%, against 171.2% for the old rule.
 
 </G>
 
-Delivered as auditable Quarto reports and an R Shiny decision-support tool.
+The bank's regulator expects an auditable model, so LASSO, with comparable cross-validated error, was kept as the primary model and LightGBM as the benchmark. Delivered as auditable Quarto reports and an R Shiny decision-support prototype.
 
 </Section>
 
@@ -43,7 +55,11 @@ Customer data stays with the bank. The method can be shown on synthetic data.
 
 </Section>
 
-<Section title="What I would do next" todo="[WHAT NEXT] two or three lines from Arda" />
+<Section title="What I would do next">
+
+Pilot the model in a live production setting and recalibrate it as economic conditions change. Add sub-models for high-income customers. Then put a credit-limit algorithm on top of the income estimate.
+
+</Section>
 
 <Section title="Credits">
 

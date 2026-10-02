@@ -123,8 +123,9 @@ export const facts = {
 
   /* The brief cites the HYFGT poster, but the poster does not print 11,714:
      it shows 19,963 customers scored in the April 2026 batch test ("19K+
-     Kayıt"). The number comes from the approved prototype copy; Arda should
-     check the modelling-set size before confirming. */
+     Kayıt"). The HYFGT booklet does not give it either. The number comes from
+     the approved prototype copy; Arda should check the modelling-set size
+     before confirming. */
   hayatRecords: {
     value: "11,714 masked customer records",
     source: "approved prototype copy (design/src/body.html); not on the HYFGT poster",
@@ -139,7 +140,8 @@ export const facts = {
     audit: ["171%", "171.2", "33.6", "34%"],
   },
   /* The HYFGT poster prints R² 0.64 (0.08 to 0.64); both CVs say about
-     0.50 on log-income. Kept at the CV figure; raised with Arda. */
+     0.50 on log-income; the booklet gives only RMSE on log-income
+     (LightGBM 0.3118, LASSO 0.3336). Kept at the CV figure; raised with Arda. */
   hayatR2: {
     value: "R² about 0.50 on log-income (LightGBM)",
     source: "CV 2026; ArdaNoyan_CV_2026",

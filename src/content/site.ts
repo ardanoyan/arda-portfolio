@@ -94,7 +94,9 @@ export const workRows: WorkRow[] = [
     org: "Hayat Finans with Bilkent University. Senior design, team of six.",
     title: "Income prediction for a digital bank",
     summary:
-      "Replaced a rule-based income estimate in a digital bank's credit onboarding with a machine-learning pipeline.",
+      /* Arda's latest CV says "to replace"; the HYFGT booklet lists a production
+         pilot as future work, so "Replaced" (prototype copy) claimed too much */
+      "A machine-learning pipeline built to replace a rule-based income estimate in a digital bank's credit onboarding.",
     bigFigure: "171% → 34%",
     bigFigureLabel: "test-set error (MAPE), old rule against LightGBM",
     bigFigureFacts: ["hayatMape"],

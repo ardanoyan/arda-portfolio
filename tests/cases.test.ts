@@ -63,10 +63,12 @@ describe("case pages", () => {
     }
   });
 
-  it("writes formulas only on the TFRT page, whose report has them (brief 6.2)", () => {
+  /* formulas come only from Arda's reports: the IE 490 report and the HYFGT booklet */
+  it("writes formulas only where Arda's material has them (brief 6.2)", () => {
+    const withReports = ["robust-radiotherapy-scheduling", "income-prediction-digital-bank"];
     for (const slug of caseSlugs) {
       const hasMath = /\$/.test(body(slug).replace(/\{\/\*[\s\S]*?\*\/\}/g, ""));
-      expect(hasMath, slug).toBe(slug === "robust-radiotherapy-scheduling");
+      expect(hasMath, slug).toBe(withReports.includes(slug));
     }
   });
 });
