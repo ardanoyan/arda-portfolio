@@ -1,7 +1,7 @@
 # Studies: build briefs
 
 Twelve small reproductions of published work from the Zuse Institute Berlin. Each one is a real piece of work Arda
-builds himself (with Claude Code), on toy instances, to learn the method. None of them is presented as the
+builds on toy instances, to learn the method. None of them is presented as the
 original authors' project or as Arda's research. A study appears on the portfolio only when it is finished.
 
 ## Rules for every study
